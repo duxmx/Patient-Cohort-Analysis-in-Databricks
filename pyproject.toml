@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cohort"
+version = "0.1.0"
+description = "Shared code for the NHANES diabetes and cognitive test score study"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==3.1.2",
+    "samplics==0.6.1",
+    "scipy==1.17.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8", "sqlfluff==4.6.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ANN", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Databricks provides spark, dbutils and display, and puts imports in later cells.
+"notebooks/*" = ["F821", "E402"]
+
+[tool.sqlfluff.core]
+dialect = "databricks"
+max_line_length = 100
