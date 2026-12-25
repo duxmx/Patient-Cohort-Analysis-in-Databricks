@@ -1,11 +1,11 @@
 # Patient Cohort Analysis in Databricks
 
-Health data can answer important questions, but only if the right people are counted in the right way. This project builds a cohort from public CDC data and asks two questions:
+Health data can answer important questions, but only if the right people are counted in the right way. In this project I build a cohort from public CDC data and ask two questions:
 
 1. **Is diabetes associated with lower cognitive test scores in U.S. adults aged 60 and over,** and how much of the difference remains after accounting for age, education and other factors?
-2. **Can an AI tool answer questions about this cohort correctly?** Databricks Genie is asked questions with known answers, before and after its data is documented, and its mistakes are recorded.
+2. **Can an AI tool answer questions about this cohort correctly?** I asked Databricks Genie questions with known answers, before and after documenting its data, and recorded its mistakes.
 
-A [separate exercise](docs/claims.md) on **synthetic** insurance claims shows how much a lupus cohort changes with the rule used to define it.
+In a [separate exercise](docs/claims.md) on **synthetic** insurance claims, I show how much a lupus cohort changes with the rule used to define it.
 
 The main data is from NHANES 2011–2014, a national health survey with physical exams. It is real and de-identified, but it is not medical records or insurance claims. Each person was measured once. The results show associations, not causes.
 
@@ -19,7 +19,7 @@ The main data is from NHANES 2011–2014, a national health survey with physical
 
 ![The gap in Digit Symbol score is 8.3 points with no adjustment, 5.9 after age, sex, race and Hispanic origin, 4.3 after education, and 3.7 after smoking and health conditions](docs/figures/models.png)
 
-This repeats [earlier published work](https://pmc.ncbi.nlm.nih.gov/articles/PMC8429258/) with a different definition of diabetes. It is not a new discovery. The [one-page summary](docs/summary.md) explains the result without technical terms.
+My analysis repeats [earlier published work](https://pmc.ncbi.nlm.nih.gov/articles/PMC8429258/) with a different definition of diabetes. It is not a new discovery. The [one-page summary](docs/summary.md) explains the result without technical terms.
 
 **2. Without documentation, Genie was right on 10 of 20 questions. With it, 20 of 20.** Each person in the survey stands for a different number of people in the population, and Genie ignored that until it was told. It said 28.6% of U.S. adults 60 and over have diabetes, when the estimate is 22.8%, and gave no warning.
 
@@ -29,11 +29,11 @@ This repeats [earlier published work](https://pmc.ncbi.nlm.nih.gov/articles/PMC8
 | Estimates for the U.S. population (10) | 0 | 10 |
 | Questions the data cannot answer (3) | 3 | 3 |
 
-Each question was asked once per version, and the documentation was written after the first version's mistakes were known. The [full test](docs/ai-test.md) has the rules, answers and limits.
+I asked each question once per version, and the documentation was written after the first version's mistakes were known. The [full test](docs/ai-test.md) has the rules, answers and limits.
 
-**Recommendations:** let people who do not code use Genie to count participants and look up exclusions. Before they ask about the population, an analyst should write down how to calculate the numbers and check answers to questions with known results. Whether a difference could be chance still needs an analyst. [All recommendations](docs/ai-test.md#recommendations).
+**My recommendations:** let people who do not code use Genie to count participants and look up exclusions. Before they ask about the population, an analyst should write down how to calculate the numbers and check answers to questions with known results. Whether a difference could be chance still needs an analyst. [All recommendations](docs/ai-test.md#recommendations).
 
-**3. In synthetic claims, the definition decides the cohort.** From about 5.6 million made-up Medicare claims and 5.6 million prescriptions, a broad rule counts 4,799 people with lupus, a common rule 616, and a strict rule 1. The strict rule fails mostly because of how the synthetic data was made. This tests a method and says nothing about real patients. [Full report](docs/claims.md).
+**3. In synthetic claims, the definition decides the cohort.** From about 5.6 million made-up Medicare claims and 5.6 million prescriptions, a broad rule counts 4,799 people with lupus, a common rule 616, and a strict rule 1. The strict rule fails mostly because of how the synthetic data was made. I used it to test a method. It says nothing about real patients. [Full report](docs/claims.md).
 
 ## Explore the results
 
@@ -41,11 +41,11 @@ The [web page](https://duxmx.github.io/Patient-Cohort-Analysis-in-Databricks/) a
 
 ![The Databricks dashboard. Women aged 70 to 79 averaged 40.8 with diabetes and 51.4 without](docs/images/dashboard.png)
 
-This part is **exploratory**: it was added after the main results were seen, and its differences are not adjusted. Groups with fewer than 30 people with or without diabetes are hidden.
+This part is **exploratory**: I added it after seeing the main results, and its differences are not adjusted. Groups with fewer than 30 people with or without diabetes are hidden.
 
 ## Limits
 
-- The study cannot show that diabetes causes lower scores. A test score is not a diagnosis.
+- My study cannot show that diabetes causes lower scores. A test score is not a diagnosis.
 - 458 of the 3,472 adults examined had no Digit Symbol score. People left out were older and in poorer health, so the real gap could be larger or smaller.
 - Diabetes and other conditions were mostly self-reported.
 - People in nursing homes are not part of the survey.
@@ -54,7 +54,7 @@ This part is **exploratory**: it was added after the main results were seen, and
 
 - The survey statistics reproduce eight figures published by the CDC and agree with the `samplics` package.
 - The cohort is built by the same SQL in Databricks and in DuckDB. Both give the same counts at every step.
-- The [study plan](docs/study-plan.md) and the AI test's scoring rules were committed before any result was seen. The test's final questions and answers were committed before Genie was asked anything.
+- I committed the [study plan](docs/study-plan.md) and the AI test's scoring rules before seeing any result, and the test's final questions and answers before asking Genie anything.
 
 The [STROBE checklist](docs/strobe.md) shows where each part of the study is reported.
 
@@ -109,8 +109,8 @@ ruff check . && ruff format --check . && sqlfluff lint sql && pytest
 
 ## How AI was used
 
-A coding agent (Claude Code) wrote most of the SQL, Python, tests and documentation, working from the author's design and decisions. It also ran the Genie test and scored the answers by rules fixed in advance. The author reviews every change before it is merged. Its mistakes are recorded in [docs/ai-log.md](docs/ai-log.md).
+I used an AI coding agent, which wrote most of the SQL, Python, tests and documentation from my design and decisions. It also ran the Genie test and scored the answers by rules fixed in advance. I review every change before it is merged, and I keep a log of the agent's mistakes in [docs/ai-log.md](docs/ai-log.md).
 
 ## Data and license
 
-The code is under the [MIT License](LICENSE). NHANES data is published by the CDC's National Center for Health Statistics under its own terms and is not stored in this repository. The synthetic claims are published by the Centers for Medicare & Medicaid Services and are not stored here either. This project uses public, de-identified data and is not medical advice.
+The code is under the [MIT License](LICENSE). NHANES data is published by the CDC's National Center for Health Statistics under its own terms and is not stored in this repository. The synthetic claims are published by the Centers for Medicare & Medicaid Services and are not stored here either. I use only public, de-identified data, and nothing here is medical advice.

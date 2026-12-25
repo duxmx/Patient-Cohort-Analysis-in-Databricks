@@ -14,9 +14,10 @@ HOOK = Path(__file__).parents[1] / ".githooks" / "commit-msg"
     ("message", "allowed"),
     [
         ("feat: add a table", True),
-        ("docs: explain how Claude was used", True),
-        ("feat: x\n\nCo-Authored-By: Claude <noreply@anthropic.com>", False),
-        ("feat: x\n\nGenerated with [Claude Code](https://claude.com)", False),
+        ("docs: explain how AI was used", True),
+        ("feat: x\n\nCo-Authored-By: Some Tool <noreply@example.com>", False),
+        ("feat: x\n\nGenerated with [Some Tool](https://example.com)", False),
+        ("feat: x\n\n\U0001f916 Generated with [Some Tool](https://example.com)", False),
     ],
 )
 def test_commit_hook(tmp_path: Path, message: str, allowed: bool) -> None:

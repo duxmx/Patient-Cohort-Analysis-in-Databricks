@@ -2,7 +2,7 @@
 
 > **Synthetic data.** These are made-up Medicare claims published by CMS for practice. The counts test a method. They say nothing about how common lupus is or how real patients are treated.
 
-The rules and reasons are in the [plan](claims-plan.md), written before anyone was counted. Every number here comes from [`results/synthetic_claims.csv`](../results/synthetic_claims.csv).
+The rules and reasons are in the [plan](claims-plan.md), which I committed before counting anyone. Every number here comes from [`results/synthetic_claims.csv`](../results/synthetic_claims.csv).
 
 ## Result
 
