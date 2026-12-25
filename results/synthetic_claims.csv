@@ -1,0 +1,23 @@
+line,part,item,people
+1,definition,"A, broad",4799
+2,definition,"B, common",616
+3,definition,"C, strict",1
+4,overlap,A only,4183
+5,overlap,"A and B, not C",615
+6,overlap,"A and C, not B",0
+7,overlap,All three,1
+8,steps to B,In the 2008 file,116352
+9,steps to B,Has the code (A),4799
+10,steps to B,"Inpatient claim, or two outpatient dates",647
+11,steps to B,Outpatient dates at least 30 days apart (B),616
+12,steps to C,In the 2008 file,116352
+13,steps to C,Has the code (A),4799
+14,steps to C,Three or more dates,39
+15,steps to C,Filled an antimalarial (C),1
+16,effect of choices,"Admitting diagnosis only, so not in A",70
+17,effect of choices,In A with no drug coverage in the file,122
+18,effect of choices,In A with an antimalarial but fewer than three dates,189
+19,data check,In A with the code on one date only,4432
+20,data check,In A with an antimalarial,190
+21,data check,Not in A,111553
+22,data check,Not in A with an antimalarial,1698
