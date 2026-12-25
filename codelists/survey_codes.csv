@@ -1,0 +1,59 @@
+variable,files,code,cdc_meaning,clean_value,date_checked
+RIDSTATR,DEMO_G DEMO_H,1,Interviewed only,not examined,2026-12-24
+RIDSTATR,DEMO_G DEMO_H,2,Interviewed and examined,examined,2026-12-24
+RIAGENDR,DEMO_G DEMO_H,1,Male,male,2026-12-24
+RIAGENDR,DEMO_G DEMO_H,2,Female,female,2026-12-24
+RIDRETH3,DEMO_G DEMO_H,1,Mexican American,Mexican American,2026-12-24
+RIDRETH3,DEMO_G DEMO_H,2,Other Hispanic,Other Hispanic,2026-12-24
+RIDRETH3,DEMO_G DEMO_H,3,Non-Hispanic White,Non-Hispanic White,2026-12-24
+RIDRETH3,DEMO_G DEMO_H,4,Non-Hispanic Black,Non-Hispanic Black,2026-12-24
+RIDRETH3,DEMO_G DEMO_H,6,Non-Hispanic Asian,Non-Hispanic Asian,2026-12-24
+RIDRETH3,DEMO_G DEMO_H,7,"Other race, including multi-racial",Other or multiracial,2026-12-24
+DMDEDUC2,DEMO_G DEMO_H,1,Less than 9th grade,1 Less than 9th grade,2026-12-24
+DMDEDUC2,DEMO_G DEMO_H,2,"9-11th grade, or 12th grade with no diploma",2 9th to 11th grade,2026-12-24
+DMDEDUC2,DEMO_G DEMO_H,3,"High school graduate, GED or equivalent",3 High school or GED,2026-12-24
+DMDEDUC2,DEMO_G DEMO_H,4,Some college or AA degree,4 Some college or AA,2026-12-24
+DMDEDUC2,DEMO_G DEMO_H,5,College graduate or above,5 College graduate,2026-12-24
+DMDEDUC2,DEMO_G DEMO_H,7,Refused,missing,2026-12-24
+DMDEDUC2,DEMO_G DEMO_H,9,Don't know,missing,2026-12-24
+DIQ010,DIQ_G DIQ_H,1,Yes,yes,2026-12-24
+DIQ010,DIQ_G DIQ_H,2,No,no,2026-12-24
+DIQ010,DIQ_G DIQ_H,3,Borderline,borderline,2026-12-24
+DIQ010,DIQ_G DIQ_H,7,Refused,missing,2026-12-24
+DIQ010,DIQ_G DIQ_H,9,Don't know,missing,2026-12-24
+BPQ020,BPQ_G BPQ_H,1,Yes,yes,2026-12-24
+BPQ020,BPQ_G BPQ_H,2,No,no,2026-12-24
+BPQ020,BPQ_G BPQ_H,7,Refused,missing,2026-12-24
+BPQ020,BPQ_G BPQ_H,9,Don't know,missing,2026-12-24
+MCQ160B,MCQ_G MCQ_H,1,Yes,yes,2026-12-24
+MCQ160B,MCQ_G MCQ_H,2,No,no,2026-12-24
+MCQ160B,MCQ_G MCQ_H,7,Refused,missing,2026-12-24
+MCQ160B,MCQ_G MCQ_H,9,Don't know,missing,2026-12-24
+MCQ160C,MCQ_G MCQ_H,1,Yes,yes,2026-12-24
+MCQ160C,MCQ_G MCQ_H,2,No,no,2026-12-24
+MCQ160C,MCQ_G MCQ_H,7,Refused,missing,2026-12-24
+MCQ160C,MCQ_G MCQ_H,9,Don't know,missing,2026-12-24
+MCQ160D,MCQ_G MCQ_H,1,Yes,yes,2026-12-24
+MCQ160D,MCQ_G MCQ_H,2,No,no,2026-12-24
+MCQ160D,MCQ_G MCQ_H,7,Refused,missing,2026-12-24
+MCQ160D,MCQ_G MCQ_H,9,Don't know,missing,2026-12-24
+MCQ160E,MCQ_G MCQ_H,1,Yes,yes,2026-12-24
+MCQ160E,MCQ_G MCQ_H,2,No,no,2026-12-24
+MCQ160E,MCQ_G MCQ_H,7,Refused,missing,2026-12-24
+MCQ160E,MCQ_G MCQ_H,9,Don't know,missing,2026-12-24
+MCQ160F,MCQ_G MCQ_H,1,Yes,yes,2026-12-24
+MCQ160F,MCQ_G MCQ_H,2,No,no,2026-12-24
+MCQ160F,MCQ_G MCQ_H,7,Refused,missing,2026-12-24
+MCQ160F,MCQ_G MCQ_H,9,Don't know,missing,2026-12-24
+SMQ020,SMQ_G SMQ_H,1,Yes,yes,2026-12-24
+SMQ020,SMQ_G SMQ_H,2,No,no,2026-12-24
+SMQ020,SMQ_G SMQ_H,7,Refused,missing,2026-12-24
+SMQ020,SMQ_G SMQ_H,9,Don't know,missing,2026-12-24
+SMQ040,SMQ_G SMQ_H,1,Every day,current,2026-12-24
+SMQ040,SMQ_G SMQ_H,2,Some days,current,2026-12-24
+SMQ040,SMQ_G SMQ_H,3,Not at all,former,2026-12-24
+SMQ040,SMQ_G SMQ_H,7,Refused,missing,2026-12-24
+SMQ040,SMQ_G SMQ_H,9,Don't know,missing,2026-12-24
+CFDDPP,CFQ_G CFQ_H,1,Passed the Digit Symbol practice test,passed,2026-12-24
+CFDDPP,CFQ_G CFQ_H,2,"Failed the practice test, so no score",failed,2026-12-24
+CFDDPP,CFQ_G CFQ_H,3,Not done,not done,2026-12-24
