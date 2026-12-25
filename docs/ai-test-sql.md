@@ -1,6 +1,6 @@
 # SQL Genie wrote in the AI test
 
-Copied from Genie's "Show generated code". Line breaks are tidied and the `workspace.nhanes_analysis.` prefix is removed. Results are in [ai-test.md](ai-test.md).
+Copied from Genie's "Show generated code". Shortened to the part that gave the answer: column names given to results, extra counts and the `workspace.nhanes_analysis.` prefix are removed. Filters and calculations are unchanged. Results are in [ai-test.md](ai-test.md).
 
 ## Version A, plain
 
