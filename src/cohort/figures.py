@@ -42,7 +42,7 @@ def estimates(rows: pd.DataFrame, title: str, subtitle: str, path: Path) -> None
         )
         axes.text(0.35, y, text, va="center", color=INK, fontsize=10)
     axes.axvline(0, color=AXIS, linewidth=1)
-    axes.set_xlim(-12, 3.6)
+    axes.set_xlim(-12, 4.6)
     axes.set_xticks(range(-12, 1, 2))
     axes.set_ylim(-0.6, len(rows) - 0.4)
     axes.set_yticks(list(positions), rows["label"], color=INK, fontsize=10)
@@ -83,7 +83,7 @@ def main(results: Path, out: Path) -> None:
     )
     estimates(
         pd.concat([main_row, same_model, with_income]),
-        "The main result barely moves when the choices change",
+        "The main result holds up when the choices change",
         "Model 3: age, sex, race and Hispanic origin, and education. "
         "Lines are 95% confidence intervals.",
         out / "sensitivity.png",
