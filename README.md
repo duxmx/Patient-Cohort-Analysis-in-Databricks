@@ -11,7 +11,7 @@ The main data is from NHANES 2011–2014, a national health survey with physical
 
 ![A short tour of the web page: trying the symbol test, comparing similar people, exploring groups, and checking Genie's answers](docs/images/web-page.gif)
 
-*The [web page](site/index.html) explains the results to readers who do not code. To use it, download the file and open it in a browser.*
+**[Open the web page](https://duxmx.github.io/Patient-Cohort-Analysis-in-Databricks/)**, which explains the results to readers who do not code.
 
 ## What was found
 
@@ -37,7 +37,7 @@ Each question was asked once per version, and the documentation was written afte
 
 ## Explore the results
 
-The web page and the Databricks dashboard let anyone compare average scores by age, sex and education.
+The [web page](https://duxmx.github.io/Patient-Cohort-Analysis-in-Databricks/) and the Databricks dashboard let anyone compare average scores by age, sex and education.
 
 ![The Databricks dashboard. Women aged 70 to 79 averaged 40.8 with diabetes and 51.4 without](docs/images/dashboard.png)
 
@@ -66,7 +66,7 @@ The [STROBE checklist](docs/strobe.md) shows where each part of the study is rep
 | `src/cohort/` | Shared Python, with tests in `tests/` |
 | `notebooks/` | Thin Databricks notebooks, in run order |
 | `dashboards/` | The Databricks dashboard: a summary and a page to explore groups |
-| `site/` | The public web page, for readers who do not code. Open `site/index.html` in a browser |
+| `site/` | The source of the web page, for readers who do not code |
 | `results/` | Result tables as CSV |
 | `codelists/` | Survey codes and drug codes, as CSV |
 | `docs/` | Summary, study plan, data sources, data dictionary, AI test, synthetic claims and AI log |
