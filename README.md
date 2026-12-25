@@ -33,7 +33,7 @@ ruff check . && ruff format --check . && sqlfluff lint sql && pytest
 
 ## How AI was used
 
-A coding agent (Claude Code) helped write the Python, tests and documentation, and reviewed the SQL. Its mistakes are recorded in [docs/ai-log.md](docs/ai-log.md).
+A coding agent (Claude Code) wrote most of the SQL, Python, tests and documentation, working from the author's design and decisions. The author reviews every change before it is merged. Its mistakes are recorded in [docs/ai-log.md](docs/ai-log.md).
 
 ## Data and license
 
