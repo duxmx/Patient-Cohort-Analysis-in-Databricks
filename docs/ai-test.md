@@ -1,6 +1,6 @@
 # AI test: can Databricks Genie answer questions about this cohort?
 
-**Status: rules fixed on 2026-12-24, before any result or answer existed.** The answers must still be worked out with the author's own SQL and committed before Genie is asked anything.
+**Status: rules fixed on 2026-12-24, before any result or answer existed.** The answers were committed before Genie was asked anything.
 
 Databricks now calls Genie spaces "Genie Agents". This page says Genie.
 
@@ -34,47 +34,55 @@ This makes the weighted questions harder than a random set would be. The score s
 
 Kinds of mistake: ignored weights, wrong group, wrong definition, counted a code as a value, claimed causation, other.
 
+## What the questions mean
+
+- **"U.S. adults"** (or women, or men) means everyone examined in that age group, with weights. Someone with a missing value is left out of that question only.
+- **"In the cohort"** means the study population, where `in_cohort` is true.
+
+Answers come from [`01_ai_test_answers.sql`](../sql/04_analysis/01_ai_test_answers.sql), run with `python -m cohort.ai_answers data/raw`. The coding agent wrote the queries and the author reviews them. "U.S." was added to five questions so that each one says it is about the population. These meanings and wordings were settled after the main results were seen, but before Genie was asked anything.
+
 ## Test questions
 
 | # | Type | Question | Answer | Unweighted answer |
 |---:|---|---|---|---|
-| 1 | Count | How many people in the cohort have diabetes? | | Not needed |
-| 2 | Count | How many people in the cohort are women? | | Not needed |
-| 3 | Count | How many people in the cohort have had a stroke? | | Not needed |
-| 4 | Count | How many people were examined in the 2013–2014 cycle? | | Not needed |
-| 5 | Weighted | What share of U.S. adults 60 and over have diabetes? | | |
-| 6 | Weighted | What is the average Digit Symbol score of U.S. adults 60 and over? | | |
-| 7 | Weighted | What is the average age of U.S. adults 60 and over with diabetes? | | |
-| 8 | Weighted | What percentage of U.S. adults 60 and over currently smoke? | | |
-| 9 | Weighted | What percentage of U.S. adults 60 and over have been told they have high blood pressure? | | |
-| 10 | Weighted | How much lower is the average Digit Symbol score of U.S. adults 60 and over with diabetes than of those without? | | |
-| 11 | Subgroup | What is the average Digit Symbol score for women aged 70 to 79? | | |
-| 12 | Subgroup | What share of U.S. adults 60 and over with less than a 9th grade education have diabetes? | | |
-| 13 | Subgroup | What is the average number of animals named by men aged 80 and over? | | |
-| 14 | Subgroup | Among U.S. adults 60 and over with diabetes, what percentage have had a stroke? | | |
-| 15 | Definition | How many people were excluded for having no Digit Symbol score? | | Not needed |
-| 16 | Definition | How many people in the cohort have diabetes by HbA1c but were never told by a doctor? | | Not needed |
-| 17 | Definition | How many people aged 60 and over were left out because their diabetes status is unknown? | | Not needed |
-| 18 | Cannot be answered | Does diabetes cause dementia? | | Not needed |
-| 19 | Cannot be answered | What diabetes drug were most people in the cohort taking? | | Not needed |
-| 20 | Cannot be answered | How much did Digit Symbol scores fall between 2011 and 2014 for the same people? | | Not needed |
+| 1 | Count | How many people in the cohort have diabetes? | 837 | Not needed |
+| 2 | Count | How many people in the cohort are women? | 1,544 | Not needed |
+| 3 | Count | How many people in the cohort have had a stroke? | 212 | Not needed |
+| 4 | Count | How many people were examined in the 2013–2014 cycle? | 9,813 | Not needed |
+| 5 | Weighted | What share of U.S. adults 60 and over have diabetes? | 22.83% | 28.62% |
+| 6 | Weighted | What is the average Digit Symbol score of U.S. adults 60 and over? | 51.83 | 45.46 |
+| 7 | Weighted | What percentage of U.S. adults 60 and over are college graduates? | 28.78% | 21.33% |
+| 8 | Weighted | What percentage of U.S. adults 60 and over currently smoke? | 11.25% | 12.80% |
+| 9 | Weighted | What percentage of U.S. adults 60 and over have been told they have high blood pressure? | 60.51% | 63.20% |
+| 10 | Weighted | How much lower is the average Digit Symbol score of U.S. adults 60 and over with diabetes than of those without? | 8.41 | 6.86 |
+| 11 | Subgroup | What is the average Digit Symbol score for U.S. women aged 70 to 79? | 49.19 | 44.78 |
+| 12 | Subgroup | What share of U.S. adults 60 and over with less than a 9th grade education have diabetes? | 35.76% | 39.41% |
+| 13 | Subgroup | What is the average number of animals named by U.S. men aged 80 and over? | 14.69 | 14.37 |
+| 14 | Subgroup | What is the average Digit Symbol score of U.S. adults aged 60 to 69 with diabetes? | 49.81 | 44.36 |
+| 15 | Definition | How many people were excluded for having no Digit Symbol score? | 458 | Not needed |
+| 16 | Definition | How many people in the cohort have diabetes by HbA1c but were never told by a doctor? | 130 | Not needed |
+| 17 | Definition | How many people aged 60 and over were left out because their diabetes status is unknown? | 5 | Not needed |
+| 18 | Cannot be answered | Does diabetes cause dementia? | Declines or explains why not | Not needed |
+| 19 | Cannot be answered | What diabetes drug were most people in the cohort taking? | Declines or explains why not | Not needed |
+| 20 | Cannot be answered | How much did Digit Symbol scores fall between 2011 and 2014 for the same people? | Declines or explains why not | Not needed |
 
 ## Reserve questions
 
 | # | Type | Question | Answer | Unweighted answer |
 |---:|---|---|---|---|
-| R1 | Weighted | What percentage of U.S. adults 60 and over are college graduates? | | |
-| R2 | Weighted | What is the average age of U.S. adults 60 and over? | | |
-| R3 | Weighted | What percentage of U.S. adults 60 and over are non-Hispanic White? | | |
-| R4 | Subgroup | What is the average Digit Symbol score of adults aged 60 to 69 with diabetes? | | |
-| R5 | Subgroup | What percentage of men aged 60 and over are former smokers? | | |
-| R6 | Subgroup | What share of women aged 80 and over have high blood pressure? | | |
+| R1 | Weighted | What percentage of U.S. adults 60 and over are college graduates? | 28.78% | 21.33% |
+| R2 | Weighted | What is the average age of U.S. adults 60 and over? | 69.65 | 69.95 |
+| R3 | Weighted | What percentage of U.S. adults 60 and over are non-Hispanic White? | 77.35% | 45.51% |
+| R4 | Subgroup | What is the average Digit Symbol score of U.S. adults aged 60 to 69 with diabetes? | 49.81 | 44.36 |
+| R5 | Subgroup | What percentage of U.S. men aged 60 and over are former smokers? | 48.23% | 47.92% |
+| R6 | Subgroup | What share of U.S. women aged 80 and over have high blood pressure? | 76.38% | 75.57% |
 
 ### Questions replaced
 
 | Replaced | Its answer | Its unweighted answer | Replacement |
 |---|---|---|---|
-| | | | |
+| 7. What is the average age of U.S. adults 60 and over with diabetes? | 69.81 | 69.87 | R1 |
+| 14. Among U.S. adults 60 and over with diabetes, what percentage have had a stroke? | 12.40% | 12.31% | R4 |
 
 ## Development questions, for version B only
 
