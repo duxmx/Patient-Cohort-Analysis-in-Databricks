@@ -86,10 +86,10 @@
         "  sex,\n",
         "  education,\n",
         "  COALESCE(FORMAT_NUMBER(people_about, 0), 'Too few to show') AS people,\n",
-        "  FORMAT_NUMBER(with_diabetes, 1) AS with_diabetes,\n",
-        "  FORMAT_NUMBER(without_diabetes, 1) AS without_diabetes,\n",
-        "  FORMAT_NUMBER(points_lower, 1) AS points_lower,\n",
-        "  CONCAT(FORMAT_NUMBER(low, 1), ' to ', FORMAT_NUMBER(high, 1)) AS interval\n",
+        "  COALESCE(FORMAT_NUMBER(with_diabetes, 1), '–') AS with_diabetes,\n",
+        "  COALESCE(FORMAT_NUMBER(without_diabetes, 1), '–') AS without_diabetes,\n",
+        "  COALESCE(FORMAT_NUMBER(points_lower, 1), '–') AS points_lower,\n",
+        "  COALESCE(CONCAT(FORMAT_NUMBER(low, 1), ' to ', FORMAT_NUMBER(high, 1)), '–') AS interval\n",
         "FROM workspace.nhanes_analysis.explorer\n"
       ]
     },
@@ -395,7 +395,7 @@
                   },
                   {
                     "fieldName": "interval",
-                    "displayName": "95% confidence interval"
+                    "displayName": "95% interval"
                   }
                 ]
               },
@@ -467,7 +467,7 @@
                   },
                   {
                     "fieldName": "interval",
-                    "displayName": "95% confidence interval"
+                    "displayName": "95% interval"
                   },
                   {
                     "fieldName": "people",
@@ -1010,7 +1010,7 @@
                   },
                   {
                     "fieldName": "people",
-                    "displayName": "People, about"
+                    "displayName": "People"
                   },
                   {
                     "fieldName": "with_diabetes",
@@ -1022,11 +1022,11 @@
                   },
                   {
                     "fieldName": "points_lower",
-                    "displayName": "Points lower with diabetes"
+                    "displayName": "Points lower"
                   },
                   {
                     "fieldName": "interval",
-                    "displayName": "95% confidence interval"
+                    "displayName": "95% interval"
                   }
                 ]
               },
@@ -1034,7 +1034,7 @@
                 "showTitle": true,
                 "title": "The group you chose",
                 "showDescription": true,
-                "description": "If the confidence interval includes 0, the difference could be chance."
+                "description": "Points lower with diabetes, and its 95% confidence interval. If the interval includes 0, the difference could be chance."
               }
             }
           },
