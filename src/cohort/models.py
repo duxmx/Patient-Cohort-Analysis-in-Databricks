@@ -32,6 +32,8 @@ MODELS = {
     ],
 }
 ALL_COVARIATES = MODELS["4. Plus smoking and conditions"]
+MAIN_MODEL = "3. Plus education (main)"
+INCOME = "income_ratio"
 SMALLEST_GROUP = 10
 
 
@@ -50,17 +52,31 @@ def covariate_columns(people: pd.DataFrame, names: list[str]) -> pd.DataFrame:
     return pd.concat(parts, axis=1) if parts else pd.DataFrame(index=people.index)
 
 
-def complete(people: pd.DataFrame) -> pd.Series:
-    """Cohort members with every Model 4 covariate. All four models use these people."""
-    return people["in_cohort"].astype(bool) & people[ALL_COVARIATES].notna().all(axis=1)
+def complete(people: pd.DataFrame, covariates: list[str] = ALL_COVARIATES) -> pd.Series:
+    """Cohort members with every named covariate. By default, the people in the models."""
+    return people["in_cohort"].astype(bool) & people[covariates].notna().all(axis=1)
+
+
+def untested_no(people: pd.DataFrame) -> pd.Series:
+    """Cohort members whose doctor's answer is no and whose HbA1c is missing."""
+    said_no = people["diabetes_diagnosed"].eq(False) & people["diabetes"].eq(False)
+    return people["in_cohort"].astype(bool) & said_no & people["hba1c"].isna()
 
 
 def difference(
-    people: pd.DataFrame, outcome: str, covariates: list[str], exposure: str = "diabetes"
+    people: pd.DataFrame,
+    outcome: str,
+    covariates: list[str],
+    exposure: str = "diabetes",
+    among: pd.Series | None = None,
 ) -> dict[str, float]:
-    """Difference in mean score between people with and without the exposure."""
+    """Difference in mean score between people with and without the exposure.
+
+    ``among`` is the group to study, by default the people in the models.
+    """
     group = people[exposure].astype(float)
-    domain = complete(people) & people[outcome].notna() & group.notna()
+    among = complete(people) if among is None else among
+    domain = among & people[outcome].notna() & group.notna()
     x = covariate_columns(people, covariates).assign(exposure=group, intercept=1.0)
     # Drop categories with nobody in the domain, which cannot be estimated.
     x = x.loc[:, (x[domain] != 0).any()]
@@ -68,15 +84,55 @@ def difference(
 
 
 def run_models(people: pd.DataFrame) -> pd.DataFrame:
-    """Every planned estimate: three outcomes, four models, and the sensitivity check."""
-    runs = [(outcome, "diabetes") for outcome in OUTCOMES]
-    runs.append(("digit_symbol", "diabetes_diagnosed"))
+    """The four models for all three outcomes (Table 2)."""
     return pd.DataFrame(
-        {"outcome": outcome, "exposure": exposure, "model": model}
-        | difference(people, outcome, covariates, exposure)
-        for outcome, exposure in runs
+        {"outcome": outcome, "model": model} | difference(people, outcome, covariates)
+        for outcome in OUTCOMES
         for model, covariates in MODELS.items()
     )
+
+
+def run_sensitivity(people: pd.DataFrame) -> pd.DataFrame:
+    """The four sensitivity checks on the main outcome (Table 3)."""
+    outcome = "digit_symbol"
+    main = MODELS[MAIN_MODEL]
+    tested = complete(people) & ~untested_no(people)
+    has_income = complete(people, [*ALL_COVARIATES, INCOME])
+    rows = []
+
+    def add(check: str, model: str, result: dict[str, float]) -> None:
+        rows.append({"check": check, "model": model} | result)
+
+    for model, covariates in MODELS.items():
+        result = difference(people, outcome, covariates, exposure="diabetes_diagnosed")
+        add("1. Doctor's diagnosis alone", model, result)
+    for model, covariates in MODELS.items():
+        result = difference(people, outcome, covariates, among=tested)
+        add('2. Without untested "no" answers', model, result)
+    for model, covariates in list(MODELS.items())[:3]:
+        available = complete(people, covariates)
+        result = difference(people, outcome, covariates, among=available)
+        add("3. Everyone available", model, result)
+    add("4. Income", MAIN_MODEL, difference(people, outcome, main, among=has_income))
+    result = difference(people, outcome, [*main, INCOME], among=has_income)
+    add("4. Income", f"{MAIN_MODEL}, plus income ratio", result)
+    return pd.DataFrame(rows)
+
+
+def count_choices(people: pd.DataFrame) -> pd.DataFrame:
+    """How many people each choice in the study plan affects (Table 5)."""
+    cohort = people["in_cohort"].astype(bool)
+    used = complete(people)
+    no_income = people[INCOME].isna()
+    groups = {
+        "In the cohort": cohort,
+        "Doctor's answer is no, HbA1c missing": untested_no(people),
+        "Missing a Model 4 covariate, so not in the models": cohort & ~used,
+        "In the models": used,
+        "In the cohort, no income value": cohort & no_income,
+        "In the models, no income value": used & no_income,
+    }
+    return pd.DataFrame({"group": g, "people": int(inside.sum())} for g, inside in groups.items())
 
 
 def describe(people: pd.DataFrame, groups: dict[str, pd.Series]) -> pd.DataFrame:

@@ -4,7 +4,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from cohort.models import MODELS, complete, describe, difference, run_models
+from cohort.models import (
+    MODELS,
+    complete,
+    count_choices,
+    describe,
+    difference,
+    run_models,
+    run_sensitivity,
+    untested_no,
+)
 
 
 @pytest.fixture
@@ -29,7 +38,8 @@ def people() -> pd.DataFrame:
             "high_blood_pressure": rng.random(n) < 0.5,
             "heart_disease": rng.random(n) < 0.2,
             "stroke": rng.random(n) < 0.1,
-            "hba1c": rng.normal(6, 0.5, n),
+            "income_ratio": np.where(rng.random(n) < 0.1, np.nan, rng.uniform(0, 5, n)),
+            "hba1c": np.where(rng.random(n) < 0.05, np.nan, rng.normal(6, 0.5, n)),
             "diabetes": diabetes,
             "diabetes_diagnosed": diabetes,
             "in_cohort": age >= 60,
@@ -39,7 +49,7 @@ def people() -> pd.DataFrame:
     for outcome in ("digit_symbol", "delayed_recall", "animal_fluency"):
         frame[outcome] = score
     frame["stroke"] = frame["stroke"].astype(object)
-    frame.loc[:49, "stroke"] = None
+    frame.loc[:199, "stroke"] = None
     return frame
 
 
@@ -53,9 +63,38 @@ def test_adjusting_for_education_recovers_the_true_difference(people: pd.DataFra
 
 def test_every_model_uses_the_same_people(people: pd.DataFrame) -> None:
     results = run_models(people)
-    assert len(results) == 16
+    assert len(results) == 12
     assert results["n"].nunique() == 1
     assert results["n"].iloc[0] == complete(people).sum()
+
+
+def test_sensitivity_checks_use_the_right_people(people: pd.DataFrame) -> None:
+    results = run_sensitivity(people)
+    used = complete(people)
+    sizes = results.groupby("check")["n"].unique().to_dict()
+    assert len(results) == 13
+    assert sizes["1. Doctor's diagnosis alone"].tolist() == [used.sum()]
+    assert sizes['2. Without untested "no" answers'].tolist() == [
+        (used & ~untested_no(people)).sum()
+    ]
+    assert sizes["3. Everyone available"].tolist() == [people["in_cohort"].sum()]
+    assert sizes["4. Income"].tolist() == [(used & people["income_ratio"].notna()).sum()]
+    assert len({int(n) for size in sizes.values() for n in size}) == 4
+
+
+def test_untested_no_leaves_out_people_with_diabetes(people: pd.DataFrame) -> None:
+    group = people[untested_no(people)]
+    assert len(group) > 0
+    assert group["hba1c"].isna().all()
+    assert not group["diabetes"].any()
+    assert group["in_cohort"].all()
+
+
+def test_counts_add_up(people: pd.DataFrame) -> None:
+    counts = count_choices(people).set_index("group")["people"]
+    left_out = counts["Missing a Model 4 covariate, so not in the models"]
+    assert left_out > 0
+    assert counts["In the cohort"] - left_out == counts["In the models"]
 
 
 def test_small_groups_are_hidden(people: pd.DataFrame) -> None:
