@@ -1,6 +1,5 @@
 # Private or local only
 PROJECT_BRIEF.md
-.claude/settings.local.json
 data/
 QUESTIONS_FOR_AUTHOR.md
 

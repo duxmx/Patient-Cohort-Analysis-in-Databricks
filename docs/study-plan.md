@@ -1,6 +1,6 @@
 # Study plan
 
-Written and committed before any result by diabetes status was looked at. Later changes are listed at the end with a date, and anything decided after seeing results is labeled "decided after seeing results".
+I committed this plan before looking at any result by diabetes status. Later changes are listed at the end with a date, and anything decided after seeing results is labeled "decided after seeing results".
 
 ## Question
 
@@ -103,7 +103,7 @@ From Table 2 of Casagrande and others (2021), mean Digit Symbol score (95% CI):
 | Plus education and income | 48.3 (46.7–49.8) | 51.3 (47.9–54.7), not significant |
 | Fully adjusted | 48.8 (47.0–50.6) | 51.2 (48.4–54.1), not significant |
 
-An exact match is not expected. They also used fasting glucose, compared with normal blood sugar rather than everyone without diabetes, and had a smaller sample (1,552). Because our comparison group includes prediabetes, which scored between the two, our unadjusted gap should be **smaller** than their 8.8 points. The same direction is expected, with a gap that shrinks after adjustment.
+An exact match is not expected. They also used fasting glucose, compared with normal blood sugar rather than everyone without diabetes, and had a smaller sample (1,552). Because my comparison group includes prediabetes, which scored between the two, my unadjusted gap should be **smaller** than their 8.8 points. The same direction is expected, with a gap that shrinks after adjustment.
 
 ## Empty tables
 

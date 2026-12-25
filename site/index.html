@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--line)}
 <div class="pick" id="pick"></div>
 <div><div id="cmp" role="status"></div></div>
 </div>
-<p class="small soft" style="margin-top:20px">Exploratory: this was added after the main results were seen. Only the groups you choose are taken into account, nothing else. With this many groups, some differences will appear by chance. Groups with fewer than 30 people on either side are hidden, and counts are rounded.</p>
+<p class="small soft" style="margin-top:20px">Exploratory: I added this after seeing the main results. Only the groups you choose are taken into account, nothing else. With this many groups, some differences will appear by chance. Groups with fewer than 30 people on either side are hidden, and counts are rounded.</p>
 </div></section>
 
 <section class="band"><div class="in two">
@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band tint"><div class="in">
 <h2>Can an AI tool answer questions about this data?</h2>
-<p>Databricks Genie turns a plain question into a database query, so people who do not code can explore data. It was asked 20 questions with known answers, first with the bare tables, then with a page of written instructions.</p>
+<p>Databricks Genie turns a plain question into a database query, so people who do not code can explore data. I asked it 20 questions with known answers, first with the bare tables, then with a page of written instructions.</p>
 <div class="scores"><div><div class="score">10 of 20</div>right with bare tables</div><div><div class="score">20 of 20</div>right with instructions</div></div>
 <p>Choose a question to see what happened.</p>
 <div class="two">
@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line)}
 <section class="band"><div class="in">
 <span class="syn">Synthetic data: not real patients</span>
 <h2>Who counts as having lupus?</h2>
-<p>Insurance claims hold billing codes, not diagnoses you can trust. A code may only mean a doctor was checking. This exercise applied three rules to the same made-up Medicare claims, which the U.S. government publishes for practice.</p>
+<p>Insurance claims hold billing codes, not diagnoses you can trust. A code may only mean a doctor was checking. I applied three rules to the same made-up Medicare claims, which the U.S. government publishes for practice.</p>
 <div class="defs" id="defs"></div>
 <div class="note" id="defnote" role="status"></div>
 <p>The strict rule nearly vanishes mostly because of how the practice data was made: 4,432 of the 4,799 people have the code on one date only. The lesson holds for real claims too. A count of patients means little without the rule behind it.</p>
@@ -127,8 +127,8 @@ footer{border-top:1px solid var(--line)}
 <li><b>Self-reported.</b> Most health conditions are what people said a doctor told them.</li>
 </ul></div>
 <div><h2>How it was made</h2>
-<p>The data was cleaned and analyzed with SQL and Python in Databricks. The study plan was written before any result was seen, and the survey calculations reproduce figures published by the CDC.</p>
-<p>An AI coding agent wrote most of the code and this page, working from the author's design and decisions. Its mistakes are logged with the code.</p>
+<p>I cleaned and analyzed the data with SQL and Python in Databricks. I committed the study plan before seeing any result, and the survey calculations reproduce figures published by the CDC.</p>
+<p>I used an AI coding agent, which wrote most of the code and this page from my design and decisions. I log its mistakes with the code.</p>
 <p><a href="https://github.com/duxmx/Patient-Cohort-Analysis-in-Databricks">Code, methods and full results on GitHub</a></p></div>
 </div></section>
 <footer class="band small soft" style="padding-block:24px"><div class="in">Data: CDC National Center for Health Statistics, NHANES 2011–2014, and CMS DE-SynPUF 2008–2010 (synthetic). Not medical advice.</div></footer>

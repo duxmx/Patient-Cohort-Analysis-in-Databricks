@@ -1,6 +1,6 @@
 #!/bin/sh
 # Refuse AI attribution lines in commit messages.
-if grep -qiE '^co-authored-by:.*(claude|anthropic)|generated with.*claude' "$1"; then
+if grep -qiE '^co-authored-by:|^.{0,8}generated with' "$1"; then
   echo "commit-msg: remove the AI attribution line" >&2
   exit 1
 fi

@@ -2,7 +2,7 @@
 
 > **Synthetic data.** This part uses made-up Medicare claims published by CMS for practice. It tests a method. It says nothing about how common lupus is or how real patients are treated.
 
-Written and committed before anyone was counted by definition. Later changes are listed at the end.
+I committed this plan before counting anyone by definition. Later changes are listed at the end.
 
 ## Question
 

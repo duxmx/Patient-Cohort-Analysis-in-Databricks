@@ -1,6 +1,6 @@
 # STROBE checklist
 
-[STROBE](https://www.strobe-statement.org/) lists what a report of an observational study should include. This table uses the items for cross-sectional studies and says where each one is covered, and what is missing.
+[STROBE](https://www.strobe-statement.org/) lists what a report of an observational study should include. I use the items for cross-sectional studies and say where each one is covered, and what is missing.
 
 | Item | Topic | Where |
 |---:|---|---|
@@ -23,6 +23,6 @@
 | 17 | Other analyses | [`table_3.csv`](../results/table_3.csv) and [`table_4.csv`](../results/table_4.csv). No subgroup analyses were planned or done |
 | 18 | Key results | [Summary: The answer](summary.md#the-answer) |
 | 19 | Limitations | [Summary: What it cannot tell you](summary.md#what-it-cannot-tell-you) |
-| 20 | Interpretation | [Summary: How sure are we?](summary.md#how-sure-are-we) |
+| 20 | Interpretation | [Summary: How sure am I?](summary.md#how-sure-am-i) |
 | 21 | Generalizability | U.S. adults aged 60 and over who do not live in institutions such as nursing homes, in 2011–2014 |
 | 22 | Funding | None |

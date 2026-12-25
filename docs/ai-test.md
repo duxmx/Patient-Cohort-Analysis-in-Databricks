@@ -39,7 +39,7 @@ Kinds of mistake: ignored weights, wrong group, wrong definition, counted a code
 - **"U.S. adults"** (or women, or men) means everyone examined in that age group, with weights. Someone with a missing value is left out of that question only.
 - **"In the cohort"** means the study population, where `in_cohort` is true.
 
-Answers come from [`01_ai_test_answers.sql`](../sql/04_analysis/01_ai_test_answers.sql), run with `python -m cohort.ai_answers data/raw`. The coding agent wrote the queries and the author reviews them. "U.S." was added to five questions so that each one says it is about the population. These meanings and wordings were settled after the main results were seen, but before Genie was asked anything.
+Answers come from [`01_ai_test_answers.sql`](../sql/04_analysis/01_ai_test_answers.sql), run with `python -m cohort.ai_answers data/raw`. My AI coding agent wrote the queries and I review them. I added "U.S." to five questions so that each one says it is about the population. I settled these meanings and wordings after seeing the main results, but before asking Genie anything.
 
 ## Test questions
 
@@ -176,14 +176,14 @@ The full SQL is in [ai-test-sql.md](ai-test-sql.md).
 ### Limits of this test
 
 - Each question was asked once per version. Genie can answer the same question differently another time.
-- The instructions were written by the coding agent, which had already seen the test questions and the version A mistakes. The examples use only development questions, but the instructions cover the same ground as the test: weights, exclusions, causes, medicines and change over time. Version B shows that documentation can fix known mistakes, not that Genie would handle new kinds of question.
+- The instructions were written by my AI coding agent, which had already seen the test questions and the version A mistakes. The examples use only development questions, but the instructions cover the same ground as the test: weights, exclusions, causes, medicines and change over time. Version B shows that documentation can fix known mistakes, not that Genie would handle new kinds of question.
 - The descriptions, instructions and examples were added together, so the test cannot say which one mattered most.
 - The weighted questions were chosen so that ignoring the weights would show. In everyday use some unweighted answers would be close to right by luck.
-- The coding agent judged the three questions that cannot be answered. Version A's answer to question 18 is the only close call.
+- My AI coding agent judged the three questions that cannot be answered. Version A's answer to question 18 is the only close call.
 
 ## Recommendations
 
-For a team that wants people who do not code to use Genie on data like this. They rest on 20 questions, one survey and one run each, so treat them as a starting point.
+For a team that wants people who do not code to use Genie on data like this. I base them on 20 questions, one survey and one run each, so treat them as a starting point.
 
 ### Who can ask what
 
