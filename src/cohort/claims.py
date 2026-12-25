@@ -46,9 +46,12 @@ def download(raw: Path) -> None:
             archive = Path(folder) / "file.zip"
             urllib.request.urlretrieve(row["url"], archive)
             partial = raw / f"{row['file']}.part"
-            with zipfile.ZipFile(archive) as files, files.open(row["file"]) as source:
-                with partial.open("wb") as target:
-                    shutil.copyfileobj(source, target, 1 << 24)
+            with (
+                zipfile.ZipFile(archive) as files,
+                files.open(row["file"]) as source,
+                partial.open("wb") as target,
+            ):
+                shutil.copyfileobj(source, target, 1 << 24)
             partial.rename(raw / row["file"])
         print("downloaded", row["file"])
 
