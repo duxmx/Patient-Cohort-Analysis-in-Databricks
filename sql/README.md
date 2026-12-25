@@ -9,4 +9,4 @@ Run in folder order. Each layer reads only from the one before it.
 | `03_cohort` | `nhanes_analysis.people`, `nhanes_analysis.cohort` and `nhanes_analysis.attrition` |
 | `04_analysis` | Weighted descriptions for the report |
 
-`notebooks/02_check_cohort.py` checks the results.
+`notebooks/02_build_cohort.py` runs the files in `02_clean` and `03_cohort` in order and checks the results.
