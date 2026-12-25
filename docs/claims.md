@@ -70,6 +70,7 @@ This check was decided after seeing results.
 ## How it was checked
 
 - All eight files have the number of rows listed in CMS's user manual.
+- The same SQL was run in Databricks and in DuckDB.
 - A separate program, sharing no code with the SQL, gave the same count for every definition. It also showed that the plan had missed the admitting diagnosis on outpatient claims, which is now reported.
 - Tests run the SQL on made-up people, one for each rule, including dates 29 and 30 days apart.
 
