@@ -15,6 +15,7 @@ Codes are translated with [`codelists/survey_codes.csv`](../codelists/survey_cod
 | `sex` | text | `RIAGENDR` | `male`, `female` | Never missing |
 | `race` | text | `RIDRETH3` | Six groups of race and Hispanic origin | Never missing |
 | `education` | text | `DMDEDUC2` | Five levels, `1 Less than 9th grade` to `5 College graduate` | Under 20, refused or don't know |
+| `income_ratio` | number | `INDFMPIR` | Family income divided by the poverty level, 0–5. **5 means 5 or more** | Not reported |
 | `smoking` | text | `SMQ020`, `SMQ040` | `never` (under 100 cigarettes in life), `former`, `current` | Not asked, refused or don't know |
 | `diabetes` | yes/no | `DIQ010`, `LBXGH` | Told by a doctor, or HbA1c of 6.5% or higher | Status cannot be decided. See the study plan |
 | `diabetes_diagnosed` | yes/no | `DIQ010` | Told by a doctor. Borderline counts as no | Refused, don't know or not asked |

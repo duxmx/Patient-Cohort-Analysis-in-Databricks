@@ -19,6 +19,7 @@ COLUMNS = [
     "sex",
     "race",
     "education",
+    "income_ratio",
     "smoking",
     *YES_NO,
     "hba1c",
@@ -29,7 +30,12 @@ COLUMNS = [
     "exclusion_reason",
 ]
 REASONS = {"under 60", "no Digit Symbol score", "diabetes status unknown"}
-RANGES = {"digit_symbol": (0, 133), "delayed_recall": (0, 10), "animal_fluency": (0, 100)}
+RANGES = {
+    "income_ratio": (0, 5),
+    "digit_symbol": (0, 133),
+    "delayed_recall": (0, 10),
+    "animal_fluency": (0, 100),
+}
 EXAMINED = 19_151  # CDC codebooks, RIDSTATR = 2: 9,338 in 2011-12 and 9,813 in 2013-14
 
 

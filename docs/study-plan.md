@@ -38,7 +38,7 @@ People missing a covariate stay in the cohort. They are left out of the models, 
 | Borderline | no | unknown |
 | Refused, don't know, missing | no | unknown |
 
-"No" with HbA1c missing counts as no, which may misclassify a few people with undiagnosed diabetes. Their number is reported.
+"No" with HbA1c missing counts as no, which may misclassify a few people with undiagnosed diabetes. Their number is reported, and sensitivity check 2 leaves them out.
 
 ## Outcomes
 
@@ -72,19 +72,25 @@ Weighted linear regression. The estimate is the difference in mean score, diabet
 
 **Why Model 3 is the main one.** High blood pressure, heart disease and stroke may lie on the path from diabetes to lower scores. If they do, adjusting for them removes part of the association being studied. They may also be common causes of both, in which case leaving them out leaves some confounding. The data cannot settle this, so Model 4 is a sensitivity check. If Models 3 and 4 differ, both are discussed.
 
-Income is not in the models. Low income can be a result of poor health as well as a cause, and it is missing more often than the other covariates.
+Income is not in the four models. Low income can be a result of poor health as well as a cause, and it is missing more often than the other covariates. Sensitivity check 4 adds it.
 
 ## Missing data
 
 - Refused and don't know are missing, not values.
-- **All four models use the same people:** those in the cohort with every Model 4 covariate. Otherwise a change between models could come from a change in who is counted.
+- **All four models use the same people:** those in the cohort with every Model 4 covariate. Otherwise a change between models could come from a change in who is counted. The number this removes is reported, and sensitivity check 3 uses everyone available instead.
 - A table compares people included and excluded among everyone examined aged 60 or over.
 - People with no Digit Symbol score include those who failed the practice test. CDC warns that non-response may be related to cognition, so the people missing are likely to have lower scores. If diabetes is more common among them, the study will probably **understate** the difference.
 
 ## Sensitivity checks
 
-1. Diabetes by doctor's diagnosis alone.
-2. Model 4, as above.
+All use the main outcome, Digit Symbol. Model 4 is also a sensitivity check, as explained above.
+
+1. **Doctor's diagnosis alone** as the definition of diabetes. Models 1 to 4.
+2. **Without untested "no" answers:** leaves out people whose doctor's answer is no and whose HbA1c is missing. Models 1 to 4.
+3. **Everyone available:** Models 1 to 3, each on everyone in the cohort who has the covariates that model needs.
+4. **Income:** Model 3 plus the ratio of family income to the poverty level (`INDFMPIR`, 0 to 5, where 5 means 5 or more), among people in the models who have an income value. Model 3 is run again on these same people, so that the effect of adding income is not mixed up with the effect of losing people.
+
+These checks show how much the main estimate depends on the choices made. They do not replace it, whichever way they come out.
 
 ## Comparison with published work
 
@@ -136,9 +142,28 @@ An exact match is not expected. They also used fasting glucose, compared with no
 | 3. Plus education (**main**) | | | |
 | 4. Plus smoking and conditions | | | |
 
-**Table 3. Sensitivity: doctor's diagnosis alone.** Same rows as Table 2, Digit Symbol only.
+**Table 3. Sensitivity checks, Digit Symbol**
+
+| Check | Model | People | Difference (95% CI) |
+|---|---|---:|---:|
+| 1. Doctor's diagnosis alone | 1 to 4 | | |
+| 2. Without untested "no" answers | 1 to 4 | | |
+| 3. Everyone available | 1 to 3 | | |
+| 4. Income: Model 3, same people | 3 | | |
+| 4. Income: Model 3 plus income ratio | 3 + income | | |
 
 **Table 4. Included and excluded people aged 60 or over.** Same rows as Table 1.
+
+**Table 5. How many people each choice affects**
+
+| | People |
+|---|---:|
+| In the cohort | |
+| Doctor's answer is no, HbA1c missing | |
+| Missing a Model 4 covariate, so not in the models | |
+| In the models | |
+| In the cohort, no income value | |
+| In the models, no income value | |
 
 No table shows a group of fewer than 10 people.
 
@@ -149,4 +174,9 @@ No table shows a group of fewer than 10 people.
 
 ## Changes to this plan
 
-None.
+**2026-12-24, before any score was compared by diabetes status.** Only counts of people had been looked at: how many had HbA1c missing, a covariate missing or income missing.
+
+- Kept "no" for people whose doctor's answer is no and whose HbA1c is missing. Added sensitivity check 2, which leaves them out.
+- Kept the same people in all four models. Added sensitivity check 3, which uses everyone available.
+- Added sensitivity check 4, on income.
+- Added Table 5, so the number of people each choice affects is always reported.
