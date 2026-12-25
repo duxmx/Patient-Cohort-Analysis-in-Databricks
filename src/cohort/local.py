@@ -14,6 +14,7 @@ import duckdb
 import pandas as pd
 
 from cohort.checks import check_attrition, check_people
+from cohort.explorer import explore
 from cohort.models import all_tables
 from cohort.nhanes import check, raw_files, read_xpt
 from cohort.sql import COHORT_FILES, read_sql
@@ -54,7 +55,8 @@ def main(raw: Path, out: Path) -> None:
     if problems:
         raise ValueError("\n".join(problems))
     out.mkdir(exist_ok=True)
-    for name, table in ({"attrition": attrition} | all_tables(people)).items():
+    tables = {"attrition": attrition} | all_tables(people) | {"explorer": explore(people)}
+    for name, table in tables.items():
         path = out / f"{name}.csv"
         publishable(table).to_csv(path, index=False, float_format="%.4f", lineterminator="\n")
         print("wrote", path)

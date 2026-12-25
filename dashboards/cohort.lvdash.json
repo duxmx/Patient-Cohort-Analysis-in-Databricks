@@ -76,6 +76,35 @@
         "GROUP BY position, measure\n",
         "ORDER BY position\n"
       ]
+    },
+    {
+      "name": "explorer",
+      "displayName": "Explorer",
+      "queryLines": [
+        "SELECT\n",
+        "  age_group,\n",
+        "  sex,\n",
+        "  education,\n",
+        "  COALESCE(FORMAT_NUMBER(people_about, 0), 'Too few to show') AS people,\n",
+        "  FORMAT_NUMBER(with_diabetes, 1) AS with_diabetes,\n",
+        "  FORMAT_NUMBER(without_diabetes, 1) AS without_diabetes,\n",
+        "  FORMAT_NUMBER(points_lower, 1) AS points_lower,\n",
+        "  CONCAT(FORMAT_NUMBER(low, 1), ' to ', FORMAT_NUMBER(high, 1)) AS interval\n",
+        "FROM workspace.nhanes_analysis.explorer\n"
+      ]
+    },
+    {
+      "name": "explorer_bars",
+      "displayName": "Explorer, for the chart",
+      "queryLines": [
+        "SELECT age_group, sex, education, 'With diabetes' AS who, ROUND(with_diabetes, 1) AS score\n",
+        "FROM workspace.nhanes_analysis.explorer\n",
+        "WHERE enough_people\n",
+        "UNION ALL\n",
+        "SELECT age_group, sex, education, 'Without diabetes' AS who, ROUND(without_diabetes, 1) AS score\n",
+        "FROM workspace.nhanes_analysis.explorer\n",
+        "WHERE enough_people\n"
+      ]
     }
   ],
   "pages": [
@@ -579,6 +608,438 @@
             "y": 19,
             "width": 3,
             "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "explore",
+      "displayName": "Explore groups",
+      "layout": [
+        {
+          "widget": {
+            "name": "explore_title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Explore average scores by group\n",
+                "**Exploratory: added after the main results were seen.** Choose one option in each filter. Differences are not adjusted for anything else, and with this many groups some will appear by chance. Groups with fewer than 30 people with or without diabetes are not shown, and counts are rounded to the nearest 10.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_age_group",
+            "queries": [
+              {
+                "name": "explorer_age_group",
+                "query": {
+                  "datasetName": "explorer",
+                  "fields": [
+                    {
+                      "name": "age_group",
+                      "expression": "`age_group`"
+                    },
+                    {
+                      "name": "age_group_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "explorer_bars_age_group",
+                "query": {
+                  "datasetName": "explorer_bars",
+                  "fields": [
+                    {
+                      "name": "age_group",
+                      "expression": "`age_group`"
+                    },
+                    {
+                      "name": "age_group_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "age_group",
+                    "displayName": "Age",
+                    "queryName": "explorer_age_group"
+                  },
+                  {
+                    "fieldName": "age_group",
+                    "displayName": "Age",
+                    "queryName": "explorer_bars_age_group"
+                  }
+                ]
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "All"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Age"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_sex",
+            "queries": [
+              {
+                "name": "explorer_sex",
+                "query": {
+                  "datasetName": "explorer",
+                  "fields": [
+                    {
+                      "name": "sex",
+                      "expression": "`sex`"
+                    },
+                    {
+                      "name": "sex_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "explorer_bars_sex",
+                "query": {
+                  "datasetName": "explorer_bars",
+                  "fields": [
+                    {
+                      "name": "sex",
+                      "expression": "`sex`"
+                    },
+                    {
+                      "name": "sex_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "sex",
+                    "displayName": "Sex",
+                    "queryName": "explorer_sex"
+                  },
+                  {
+                    "fieldName": "sex",
+                    "displayName": "Sex",
+                    "queryName": "explorer_bars_sex"
+                  }
+                ]
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "All"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sex"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_education",
+            "queries": [
+              {
+                "name": "explorer_education",
+                "query": {
+                  "datasetName": "explorer",
+                  "fields": [
+                    {
+                      "name": "education",
+                      "expression": "`education`"
+                    },
+                    {
+                      "name": "education_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "explorer_bars_education",
+                "query": {
+                  "datasetName": "explorer_bars",
+                  "fields": [
+                    {
+                      "name": "education",
+                      "expression": "`education`"
+                    },
+                    {
+                      "name": "education_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "education",
+                    "displayName": "Education",
+                    "queryName": "explorer_education"
+                  },
+                  {
+                    "fieldName": "education",
+                    "displayName": "Education",
+                    "queryName": "explorer_bars_education"
+                  }
+                ]
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "All"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Education"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "explore_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "explorer_bars",
+                  "fields": [
+                    {
+                      "name": "who",
+                      "expression": "`who`"
+                    },
+                    {
+                      "name": "score",
+                      "expression": "`score`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "score",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Average Digit Symbol score"
+                },
+                "y": {
+                  "fieldName": "who",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "displayName": " "
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Average Digit Symbol score",
+                "showDescription": true,
+                "description": "Weighted to the U.S. population. Empty means too few people."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "explore_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "explorer",
+                  "fields": [
+                    {
+                      "name": "age_group",
+                      "expression": "`age_group`"
+                    },
+                    {
+                      "name": "sex",
+                      "expression": "`sex`"
+                    },
+                    {
+                      "name": "education",
+                      "expression": "`education`"
+                    },
+                    {
+                      "name": "people",
+                      "expression": "`people`"
+                    },
+                    {
+                      "name": "with_diabetes",
+                      "expression": "`with_diabetes`"
+                    },
+                    {
+                      "name": "without_diabetes",
+                      "expression": "`without_diabetes`"
+                    },
+                    {
+                      "name": "points_lower",
+                      "expression": "`points_lower`"
+                    },
+                    {
+                      "name": "interval",
+                      "expression": "`interval`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "age_group",
+                    "displayName": "Age"
+                  },
+                  {
+                    "fieldName": "sex",
+                    "displayName": "Sex"
+                  },
+                  {
+                    "fieldName": "education",
+                    "displayName": "Education"
+                  },
+                  {
+                    "fieldName": "people",
+                    "displayName": "People, about"
+                  },
+                  {
+                    "fieldName": "with_diabetes",
+                    "displayName": "With diabetes"
+                  },
+                  {
+                    "fieldName": "without_diabetes",
+                    "displayName": "Without diabetes"
+                  },
+                  {
+                    "fieldName": "points_lower",
+                    "displayName": "Points lower with diabetes"
+                  },
+                  {
+                    "fieldName": "interval",
+                    "displayName": "95% confidence interval"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "The group you chose",
+                "showDescription": true,
+                "description": "If the confidence interval includes 0, the difference could be chance."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 4
           }
         }
       ],

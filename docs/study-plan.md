@@ -180,3 +180,7 @@ No table shows a group of fewer than 10 people.
 - Kept the same people in all four models. Added sensitivity check 3, which uses everyone available.
 - Added sensitivity check 4, on income.
 - Added Table 5, so the number of people each choice affects is always reported.
+
+**2026-12-24, decided after seeing results.** Exploratory only. No planned result changed.
+
+- Added a table of average scores by age group, sex and education, for the web page and dashboard. The differences are not adjusted, no hypothesis is tested, and with this many groups some differences will appear by chance. A group is hidden unless it has at least 30 people with diabetes and 30 without, and counts are rounded to the nearest 10.
