@@ -25,6 +25,8 @@ This repeats [earlier published work](https://pmc.ncbi.nlm.nih.gov/articles/PMC8
 
 Each question was asked once per version, and the documentation was written after the first version's mistakes were known. The [full test](docs/ai-test.md) has the rules, answers and limits.
 
+**Recommendations:** let people who do not code use Genie to count participants and look up exclusions. Before they ask about the population, an analyst should write down how to calculate the numbers and check answers to questions with known results. Whether a difference could be chance still needs an analyst. [All recommendations](docs/ai-test.md#recommendations).
+
 ## Limits
 
 - The study cannot show that diabetes causes lower scores. A test score is not a diagnosis.

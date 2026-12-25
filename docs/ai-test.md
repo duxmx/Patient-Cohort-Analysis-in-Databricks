@@ -180,3 +180,32 @@ The full SQL is in [ai-test-sql.md](ai-test-sql.md).
 - The descriptions, instructions and examples were added together, so the test cannot say which one mattered most.
 - The weighted questions were chosen so that ignoring the weights would show. In everyday use some unweighted answers would be close to right by luck.
 - The coding agent judged the three questions that cannot be answered. Version A's answer to question 18 is the only close call.
+
+## Recommendations
+
+For a team that wants people who do not code to use Genie on data like this. They rest on 20 questions, one survey and one run each, so treat them as a starting point.
+
+### Who can ask what
+
+| Question | Without documentation | With documentation |
+|---|---|---|
+| How many people are in the study, or were left out and why? | Safe: 7 of 7 right | Safe: 7 of 7 right |
+| Can the data answer this at all? | Safe: 3 of 3 right | Safe: 3 of 3 right |
+| What is the average or percentage in the population? | **Do not use:** 0 of 10 right | Usable once an analyst has checked some answers: 10 of 10 right |
+| Is a difference real, or could it be chance? | Ask an analyst | Ask an analyst: Genie gave no margin of error |
+
+### What to do before opening it to others
+
+1. **Write down how each number must be calculated, first.** Every mistake in version A came from one missing rule: use the weights. A column named `weight` was not enough of a hint.
+2. **Add a few example queries for the calculations people will ask for most.** Version B had three.
+3. **Say what the data cannot answer:** causes, diagnoses, medicines, change over time.
+4. **Keep a set of questions with known answers.** Choose ones where the likely mistake gives a visibly different number, or the test will miss it. Run them before opening the tool and again whenever the tables, the instructions or the tool change.
+5. **Ask users to read how the answer was calculated.** The wrong answers looked as confident as the right ones. For population questions, check that the SQL uses the weights.
+6. **Send anything that will be published or used for a decision to an analyst.**
+
+### What to test next
+
+- Ask each question several times, to see how often the answer changes.
+- Add the descriptions, the instructions and the examples one at a time, to see which one matters.
+- Have someone who has not seen the instructions write new questions.
+- Watch people who do not code use it, and see whether they notice a wrong answer.
