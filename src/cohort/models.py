@@ -156,6 +156,23 @@ def describe(people: pd.DataFrame, groups: dict[str, pd.Series]) -> pd.DataFrame
     return pd.DataFrame(rows)
 
 
+def all_tables(people: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Tables 1 to 5, numbered as in the study plan."""
+    cohort = people["in_cohort"].astype(bool)
+    diabetes = people["diabetes"].eq(True)
+    older = people["age"] >= 60
+    used = complete(people)
+    return {
+        "table_1": describe(
+            people, {"Diabetes": cohort & diabetes, "No diabetes": cohort & ~diabetes}
+        ),
+        "table_2": run_models(people),
+        "table_3": run_sensitivity(people),
+        "table_4": describe(people, {"In the models": used, "Left out": older & ~used}),
+        "table_5": count_choices(people),
+    }
+
+
 def _cell(
     people: pd.DataFrame,
     group: str,

@@ -13,7 +13,7 @@ Run all three before saying a change works, and show the output.
 ## Working rules
 
 - Plan, then code, then check. One milestone per branch and pull request; the author reviews and merges.
-- **The author writes the cohort SQL** (`sql/02_clean`, `sql/03_cohort`). The agent sets the task and reviews: wrong joins, dropped rows, missing weights, codes counted as values.
+- **The author reviews the cohort SQL** (`sql/02_clean`, `sql/03_cohort`) line by line. The agent writes it, checks it against a separate build, and explains it: joins, dropped rows, weights, codes counted as values.
 - Small commits, Conventional Commits style, with the reason in the body when it is not obvious. Never rewrite history. No AI attribution lines; `.githooks/commit-msg` refuses them.
 - Do not weaken a test to make it pass.
 - Numbers in documents come from a query in this repository, never from memory.

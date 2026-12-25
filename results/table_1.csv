@@ -1,0 +1,51 @@
+group,row,n,estimate,se
+Diabetes,people,837,,
+Diabetes,"age, mean",837,69.3414,0.2961
+Diabetes,"hba1c, mean",805,7.1303,0.0719
+Diabetes,"digit_symbol, mean",837,45.3025,0.9834
+Diabetes,"delayed_recall, mean",827,5.8414,0.1173
+Diabetes,"animal_fluency, mean",819,16.8670,0.2770
+Diabetes,"high_blood_pressure, %",,74.6461,1.9875
+Diabetes,"heart_disease, %",,29.1608,2.3056
+Diabetes,"stroke, %",,10.2241,1.3180
+Diabetes,"sex: female, %",,50.2005,2.7513
+Diabetes,"sex: male, %",,49.7995,2.7513
+Diabetes,"race: Mexican American, %",,6.0394,1.5463
+Diabetes,"race: Non-Hispanic Asian, %",,4.5311,0.8948
+Diabetes,"race: Non-Hispanic Black, %",,13.8656,2.2572
+Diabetes,"race: Non-Hispanic White, %",,67.7063,3.0386
+Diabetes,"race: Other Hispanic, %",,5.1185,0.9691
+Diabetes,"race: Other or multiracial, %",,,
+Diabetes,"education: 1 Less than 9th grade, %",,9.6304,1.6058
+Diabetes,"education: 2 9th to 11th grade, %",,15.0580,1.7924
+Diabetes,"education: 3 High school or GED, %",,25.1218,2.2305
+Diabetes,"education: 4 Some college or AA, %",,30.5358,2.2273
+Diabetes,"education: 5 College graduate, %",,19.6540,2.4474
+Diabetes,"smoking: current, %",,10.2935,1.5108
+Diabetes,"smoking: former, %",,44.3424,1.6448
+Diabetes,"smoking: never, %",,45.3640,2.0390
+No diabetes,people,2172,,
+No diabetes,"age, mean",2172,69.2042,0.2354
+No diabetes,"hba1c, mean",2097,5.6049,0.0117
+No diabetes,"digit_symbol, mean",2172,53.7076,0.6537
+No diabetes,"delayed_recall, mean",2140,6.3269,0.0948
+No diabetes,"animal_fluency, mean",2125,18.3976,0.2271
+No diabetes,"high_blood_pressure, %",,54.9729,1.4215
+No diabetes,"heart_disease, %",,14.1978,0.7730
+No diabetes,"stroke, %",,5.4965,0.5634
+No diabetes,"sex: female, %",,55.7458,1.0945
+No diabetes,"sex: male, %",,44.2542,1.0945
+No diabetes,"race: Mexican American, %",,2.6484,0.5343
+No diabetes,"race: Non-Hispanic Asian, %",,3.1840,0.4782
+No diabetes,"race: Non-Hispanic Black, %",,7.0359,0.9508
+No diabetes,"race: Non-Hispanic White, %",,82.4072,1.6591
+No diabetes,"race: Other Hispanic, %",,3.3171,0.6701
+No diabetes,"race: Other or multiracial, %",,1.4075,0.3670
+No diabetes,"education: 1 Less than 9th grade, %",,4.7621,0.6317
+No diabetes,"education: 2 9th to 11th grade, %",,8.8886,1.0125
+No diabetes,"education: 3 High school or GED, %",,21.3156,1.5518
+No diabetes,"education: 4 Some college or AA, %",,31.5804,1.5310
+No diabetes,"education: 5 College graduate, %",,33.4533,2.3299
+No diabetes,"smoking: current, %",,11.0846,0.9253
+No diabetes,"smoking: former, %",,37.8875,1.7440
+No diabetes,"smoking: never, %",,51.0280,1.8935
