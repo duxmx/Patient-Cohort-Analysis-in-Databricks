@@ -27,6 +27,8 @@ This repeats [earlier published work](https://pmc.ncbi.nlm.nih.gov/articles/PMC8
 
 Each question was asked once per version, and the documentation was written after the first version's mistakes were known. The [full test](docs/ai-test.md) has the rules, answers and limits.
 
+**Recommendations:** let people who do not code use Genie to count participants and look up exclusions. Before they ask about the population, an analyst should write down how to calculate the numbers and check answers to questions with known results. Whether a difference could be chance still needs an analyst. [All recommendations](docs/ai-test.md#recommendations).
+
 **3. In synthetic claims, the definition decides the cohort.** From about 5.6 million made-up Medicare claims and 5.6 million prescriptions, a broad rule counts 4,799 people with lupus, a common rule 616, and a strict rule 1. The strict rule fails mostly because of how the synthetic data was made. This tests a method and says nothing about real patients. [Full report](docs/claims.md).
 
 ## Limits
