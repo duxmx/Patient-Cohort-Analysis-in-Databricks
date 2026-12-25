@@ -1,0 +1,9 @@
+table,file,cms_rows,url
+beneficiary_2008,DE1_0_2008_Beneficiary_Summary_File_Sample_1.csv,116352,https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_beneficiary_summary_file_sample_1.zip
+beneficiary_2009,DE1_0_2009_Beneficiary_Summary_File_Sample_1.csv,114538,https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2009_beneficiary_summary_file_sample_1.zip
+beneficiary_2010,DE1_0_2010_Beneficiary_Summary_File_Sample_1.csv,112754,https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/synpufs/downloads/de1_0_2010_beneficiary_summary_file_sample_20.zip
+inpatient,DE1_0_2008_to_2010_Inpatient_Claims_Sample_1.csv,66773,https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_to_2010_inpatient_claims_sample_1.zip
+outpatient,DE1_0_2008_to_2010_Outpatient_Claims_Sample_1.csv,790790,https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_to_2010_outpatient_claims_sample_1.zip
+carrier_a,DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.csv,2370667,https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip
+carrier_b,DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.csv,2370668,https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip
+prescriptions,DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_1.csv,5552421,https://downloads.cms.gov/files/DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_1.zip

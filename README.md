@@ -5,7 +5,9 @@ Health data can answer important questions, but only if the right people are cou
 1. **Is diabetes associated with lower cognitive test scores in U.S. adults aged 60 and over,** and how much of the difference remains after accounting for age, education and other factors?
 2. **Can an AI tool answer questions about this cohort correctly?** Databricks Genie is asked questions with known answers, before and after its data is documented, and its mistakes are recorded.
 
-The data is from NHANES 2011–2014, a national health survey with physical exams. It is real and de-identified, but it is not medical records or insurance claims. Each person was measured once. The results show associations, not causes.
+A [separate exercise](docs/claims.md) on **synthetic** insurance claims shows how much a lupus cohort changes with the rule used to define it.
+
+The main data is from NHANES 2011–2014, a national health survey with physical exams. It is real and de-identified, but it is not medical records or insurance claims. Each person was measured once. The results show associations, not causes.
 
 ## What was found
 
@@ -27,6 +29,8 @@ Each question was asked once per version, and the documentation was written afte
 
 **Recommendations:** let people who do not code use Genie to count participants and look up exclusions. Before they ask about the population, an analyst should write down how to calculate the numbers and check answers to questions with known results. Whether a difference could be chance still needs an analyst. [All recommendations](docs/ai-test.md#recommendations).
 
+**3. In synthetic claims, the definition decides the cohort.** From about 5.6 million made-up Medicare claims and 5.6 million prescriptions, a broad rule counts 4,799 people with lupus, a common rule 616, and a strict rule 1. The strict rule fails mostly because of how the synthetic data was made. This tests a method and says nothing about real patients. [Full report](docs/claims.md).
+
 ## Limits
 
 - The study cannot show that diabetes causes lower scores. A test score is not a diagnosis.
@@ -46,13 +50,13 @@ The [STROBE checklist](docs/strobe.md) shows where each part of the study is rep
 
 | Folder | Contents |
 |---|---|
-| `sql/` | Queries in run order: raw, clean, cohort, analysis, Genie examples |
+| `sql/` | Queries in run order: raw, clean, cohort, analysis, Genie examples, synthetic claims |
 | `src/cohort/` | Shared Python, with tests in `tests/` |
 | `notebooks/` | Thin Databricks notebooks, in run order |
 | `dashboards/` | The Databricks dashboard |
 | `results/` | Result tables as CSV |
-| `codelists/` | Survey codes and their meanings, as CSV |
-| `docs/` | Summary, study plan, data sources, data dictionary, AI test and AI log |
+| `codelists/` | Survey codes and drug codes, as CSV |
+| `docs/` | Summary, study plan, data sources, data dictionary, AI test, synthetic claims and AI log |
 
 ## Run it
 
@@ -67,6 +71,12 @@ python -m cohort.figures results docs/figures    # the figures
 python -m cohort.ai_answers data/raw             # the AI test answers
 ```
 
+For the synthetic claims, this downloads [CMS sample 1](docs/claims.md#data) (3 GB unpacked) and counts people under each definition:
+
+```sh
+python -m cohort.claims data/synpuf/csv results docs/figures
+```
+
 **In Databricks** (Free Edition is enough):
 
 1. Run `sql/01_raw/00_schemas.sql`.
@@ -74,6 +84,7 @@ python -m cohort.ai_answers data/raw             # the AI test answers
 3. Connect this repository as a Git folder.
 4. Run the notebooks `01` to `03` in order. Notebook `04` adds the column descriptions for Genie.
 5. Open `dashboards/cohort.lvdash.json`.
+6. For the synthetic claims, run `sql/06_claims/00_schemas.sql`, then notebook `05`, which downloads the files from CMS.
 
 **To contribute,** turn on the commit hook and run the checks:
 
@@ -88,4 +99,4 @@ A coding agent (Claude Code) wrote most of the SQL, Python, tests and documentat
 
 ## Data and license
 
-The code is under the [MIT License](LICENSE). NHANES data is published by the CDC's National Center for Health Statistics under its own terms and is not stored in this repository. This project uses public, de-identified data and is not medical advice.
+The code is under the [MIT License](LICENSE). NHANES data is published by the CDC's National Center for Health Statistics under its own terms and is not stored in this repository. The synthetic claims are published by the Centers for Medicare & Medicaid Services and are not stored here either. This project uses public, de-identified data and is not medical advice.
