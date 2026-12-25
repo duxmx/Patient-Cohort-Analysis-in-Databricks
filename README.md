@@ -9,6 +9,10 @@ A [separate exercise](docs/claims.md) on **synthetic** insurance claims shows ho
 
 The main data is from NHANES 2011–2014, a national health survey with physical exams. It is real and de-identified, but it is not medical records or insurance claims. Each person was measured once. The results show associations, not causes.
 
+![A short tour of the web page: trying the symbol test, comparing similar people, exploring groups, and checking Genie's answers](docs/images/web-page.gif)
+
+*The [web page](site/index.html) explains the results to readers who do not code. To use it, download the file and open it in a browser.*
+
 ## What was found
 
 **1. Diabetes is associated with lower scores, and other factors explain about half of the gap.** Adults with diabetes scored 8.3 points lower on Digit Symbol, a two-minute test of thinking speed and attention. After accounting for age, sex, race and Hispanic origin, and education, the gap was 4.3 points (95% confidence interval 2.9 to 5.7).
@@ -30,6 +34,14 @@ Each question was asked once per version, and the documentation was written afte
 **Recommendations:** let people who do not code use Genie to count participants and look up exclusions. Before they ask about the population, an analyst should write down how to calculate the numbers and check answers to questions with known results. Whether a difference could be chance still needs an analyst. [All recommendations](docs/ai-test.md#recommendations).
 
 **3. In synthetic claims, the definition decides the cohort.** From about 5.6 million made-up Medicare claims and 5.6 million prescriptions, a broad rule counts 4,799 people with lupus, a common rule 616, and a strict rule 1. The strict rule fails mostly because of how the synthetic data was made. This tests a method and says nothing about real patients. [Full report](docs/claims.md).
+
+## Explore the results
+
+The web page and the Databricks dashboard let anyone compare average scores by age, sex and education.
+
+![The Databricks dashboard. Women aged 70 to 79 averaged 40.8 with diabetes and 51.4 without](docs/images/dashboard.png)
+
+This part is **exploratory**: it was added after the main results were seen, and its differences are not adjusted. Groups with fewer than 30 people with or without diabetes are hidden.
 
 ## Limits
 
@@ -53,7 +65,7 @@ The [STROBE checklist](docs/strobe.md) shows where each part of the study is rep
 | `sql/` | Queries in run order: raw, clean, cohort, analysis, Genie examples, synthetic claims |
 | `src/cohort/` | Shared Python, with tests in `tests/` |
 | `notebooks/` | Thin Databricks notebooks, in run order |
-| `dashboards/` | The Databricks dashboard |
+| `dashboards/` | The Databricks dashboard: a summary and a page to explore groups |
 | `site/` | The public web page, for readers who do not code. Open `site/index.html` in a browser |
 | `results/` | Result tables as CSV |
 | `codelists/` | Survey codes and drug codes, as CSV |

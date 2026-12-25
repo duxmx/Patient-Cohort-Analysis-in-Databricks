@@ -1,0 +1,49 @@
+age_group,sex,education,people_about,with_diabetes,without_diabetes,points_lower,low,high,enough_people
+All,All,All,2980,45.3878,53.7102,8.3224,5.8368,10.8081,True
+All,All,Less than high school,760,33.3981,37.3442,3.9461,0.7237,7.1685,True
+All,All,High school or GED,700,44.4660,49.8973,5.4313,1.3615,9.5012,True
+All,All,Some college or more,1520,51.6172,58.3953,6.7780,4.0535,9.5025,True
+All,Women,All,1530,45.5863,55.4456,9.8593,6.5310,13.1876,True
+All,Women,Less than high school,380,33.8798,38.5039,4.6241,0.0749,9.1734,True
+All,Women,High school or GED,360,44.1311,53.3049,9.1738,4.1002,14.2473,True
+All,Women,Some college or more,780,53.3095,59.9102,6.6007,2.9175,10.2840,True
+All,Men,All,1450,45.1874,51.5301,6.3427,3.1819,9.5034,True
+All,Men,Less than high school,380,32.8473,35.8379,2.9906,-1.7870,7.7683,True
+All,Men,High school or GED,340,44.9437,44.9266,-0.0171,-6.5535,6.5193,True
+All,Men,Some college or more,740,50.2634,56.5946,6.3313,3.0656,9.5970,True
+60 to 69,All,All,1610,49.8663,59.1087,9.2424,5.9653,12.5195,True
+60 to 69,All,Less than high school,400,37.3975,40.0334,2.6359,-1.9049,7.1767,True
+60 to 69,All,High school or GED,370,48.0770,53.6191,5.5421,-0.7876,11.8719,True
+60 to 69,All,Some college or more,840,55.8449,63.5755,7.7306,4.3648,11.0963,True
+60 to 69,Women,All,820,51.2260,61.8426,10.6165,6.7349,14.4982,True
+60 to 69,Women,Less than high school,200,39.4753,42.9774,3.5022,-4.0098,11.0141,True
+60 to 69,Women,High school or GED,190,48.7245,57.9454,9.2209,1.9920,16.4499,True
+60 to 69,Women,Some college or more,440,58.4952,65.8724,7.3772,3.1431,11.6113,True
+60 to 69,Men,All,790,48.6035,55.9233,7.3198,3.1683,11.4713,True
+60 to 69,Men,Less than high school,210,35.0398,36.9372,1.8974,-4.1517,7.9465,True
+60 to 69,Men,High school or GED,180,47.3574,47.4558,0.0983,-10.4260,10.6227,True
+60 to 69,Men,Some college or more,400,53.7661,60.9985,7.2324,3.1339,11.3310,True
+70 to 79,All,All,880,41.3439,49.8921,8.5482,6.1933,10.9030,True
+70 to 79,All,Less than high school,240,30.3047,37.7474,7.4427,2.5518,12.3336,True
+70 to 79,All,High school or GED,210,42.8258,49.4574,6.6316,2.2994,10.9637,True
+70 to 79,All,Some college or more,430,46.7745,53.5989,6.8244,3.9846,9.6641,True
+70 to 79,Women,All,460,40.8213,51.3991,10.5778,6.6313,14.5242,True
+70 to 79,Women,Less than high school,130,28.4456,38.3351,9.8895,3.9098,15.8692,True
+70 to 79,Women,High school or GED,110,43.0286,52.0500,9.0214,2.6033,15.4396,True
+70 to 79,Women,Some college or more,220,47.9805,55.1093,7.1288,2.9353,11.3224,True
+70 to 79,Men,All,420,41.8498,47.8925,6.0428,3.7613,8.3242,True
+70 to 79,Men,Less than high school,120,32.2807,36.9504,4.6697,-1.9027,11.2420,True
+70 to 79,Men,High school or GED,90,42.4526,45.1075,2.6549,-3.1818,8.4917,True
+70 to 79,Men,Some college or more,210,45.9860,51.7792,5.7933,2.4794,9.1071,True
+80 and over,All,All,490,37.0999,40.6898,3.5898,1.0166,6.1631,True
+80 and over,All,Less than high school,110,28.0418,30.0922,2.0504,-2.1145,6.2154,True
+80 and over,All,High school or GED,,,,,,,False
+80 and over,All,Some college or more,250,44.3170,43.8923,-0.4247,-3.7979,2.9484,True
+80 and over,Women,All,250,36.9534,41.2428,4.2894,0.5518,8.0271,True
+80 and over,Women,Less than high school,,,,,,,False
+80 and over,Women,High school or GED,,,,,,,False
+80 and over,Women,Some college or more,,,,,,,False
+80 and over,Men,All,240,37.3324,39.8557,2.5233,-2.7977,7.8443,True
+80 and over,Men,Less than high school,,,,,,,False
+80 and over,Men,High school or GED,,,,,,,False
+80 and over,Men,Some college or more,,,,,,,False

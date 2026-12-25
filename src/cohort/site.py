@@ -55,6 +55,14 @@ def build() -> str:
     claims = pd.read_csv(results / "synthetic_claims.csv").set_index(["part", "item"])["people"]
     table_1 = pd.read_csv(results / "table_1.csv").set_index(["group", "row"])["estimate"]
     table_4 = pd.read_csv(results / "table_4.csv").set_index(["group", "row"])["estimate"]
+    explorer = pd.read_csv(results / "explorer.csv")
+    values = ["people_about", "with_diabetes", "without_diabetes", "points_lower", "low", "high"]
+    groups = {
+        "|".join(row[:3]): [round(v, 1) for v in row[3:9]] if row[9] else None
+        for row in explorer[["age_group", "sex", "education", *values, "enough_people"]].itertuples(
+            index=False, name=None
+        )
+    }
     asked = questions()
     data = {
         "steps": steps,
@@ -64,6 +72,10 @@ def build() -> str:
             {"n": int(people[5]), "label": "took the test and had a known diabetes status"},
             {"n": int(people[6]), "label": "had all the information needed to compare"},
         ],
+        "choices": {
+            column: list(explorer[column].unique()) for column in ("age_group", "sex", "education")
+        },
+        "groups": groups,
         "questions": asked,
         "definitions": [int(n) for n in claims["definition"]],
     }
