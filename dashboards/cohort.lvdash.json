@@ -5,8 +5,8 @@
       "displayName": "Headline numbers",
       "queryLines": [
         "SELECT\n",
-        "  (SELECT COUNT(*) FROM workspace.nhanes_analysis.cohort) AS cohort,\n",
-        "  (SELECT COUNT(*) FROM workspace.nhanes_analysis.cohort WHERE diabetes) AS with_diabetes,\n",
+        "  (SELECT FORMAT_NUMBER(COUNT(*), 0) FROM workspace.nhanes_analysis.cohort) AS cohort,\n",
+        "  (SELECT FORMAT_NUMBER(COUNT(*), 0) FROM workspace.nhanes_analysis.cohort WHERE diabetes) AS with_diabetes,\n",
         "  (SELECT ROUND(-estimate, 1) FROM workspace.nhanes_analysis.table_2 WHERE outcome = 'digit_symbol' AND model LIKE '1.%') AS gap_before,\n",
         "  (SELECT ROUND(-estimate, 1) FROM workspace.nhanes_analysis.table_2 WHERE outcome = 'digit_symbol' AND model LIKE '3.%') AS gap_after\n"
       ]
@@ -15,7 +15,7 @@
       "name": "attrition",
       "displayName": "Who was left out",
       "queryLines": [
-        "SELECT CONCAT(step, '. ', rule) AS rule, people_left, removed\n",
+        "SELECT CONCAT(step, '. ', rule) AS rule, FORMAT_NUMBER(people_left, 0) AS people_left, FORMAT_NUMBER(removed, 0) AS removed\n",
         "FROM workspace.nhanes_analysis.attrition\n",
         "ORDER BY step\n"
       ]
@@ -27,8 +27,8 @@
         "SELECT\n",
         "  model,\n",
         "  ROUND(-estimate, 1) AS points_lower,\n",
-        "  CONCAT(FORMAT_NUMBER(-high, 1), ' to ', FORMAT_NUMBER(-low, 1)) AS interval,\n",
-        "  n AS people\n",
+        "  FORMAT_NUMBER(-estimate, 1) AS points_text,\n",
+        "  CONCAT(FORMAT_NUMBER(-high, 1), ' to ', FORMAT_NUMBER(-low, 1)) AS interval\n",
         "FROM workspace.nhanes_analysis.table_2\n",
         "WHERE outcome = 'digit_symbol'\n",
         "ORDER BY model\n"
@@ -41,9 +41,9 @@
         "SELECT\n",
         "  check AS changed,\n",
         "  CASE WHEN model LIKE '%income%' THEN 'Main model plus income' ELSE 'Main model' END AS adjusted_for,\n",
-        "  ROUND(-estimate, 1) AS points_lower,\n",
+        "  FORMAT_NUMBER(-estimate, 1) AS points_lower,\n",
         "  CONCAT(FORMAT_NUMBER(-high, 1), ' to ', FORMAT_NUMBER(-low, 1)) AS interval,\n",
-        "  n AS people\n",
+        "  FORMAT_NUMBER(n, 0) AS people\n",
         "FROM workspace.nhanes_analysis.table_3\n",
         "WHERE model LIKE '3.%'\n",
         "ORDER BY check, model\n"
@@ -53,14 +53,28 @@
       "name": "groups",
       "displayName": "People with and without diabetes",
       "queryLines": [
+        "WITH labels AS (\n",
+        "  SELECT * FROM VALUES\n",
+        "    (1, 'age, mean', 'Age, years'),\n",
+        "    (2, 'sex: female, %', 'Women, %'),\n",
+        "    (3, 'education: 1 Less than 9th grade, %', 'Less than 9th grade, %'),\n",
+        "    (4, 'education: 5 College graduate, %', 'College graduates, %'),\n",
+        "    (5, 'high_blood_pressure, %', 'High blood pressure, %'),\n",
+        "    (6, 'heart_disease, %', 'Heart disease, %'),\n",
+        "    (7, 'stroke, %', 'Have had a stroke, %'),\n",
+        "    (8, 'digit_symbol, mean', 'Digit Symbol score'),\n",
+        "    (9, 'delayed_recall, mean', 'Words recalled, of 10'),\n",
+        "    (10, 'animal_fluency, mean', 'Animals named in a minute')\n",
+        "  AS t(position, `row`, measure)\n",
+        ")\n",
         "SELECT\n",
-        "  `row` AS measure,\n",
+        "  measure,\n",
         "  FORMAT_NUMBER(MAX(CASE WHEN `group` = 'Diabetes' THEN estimate END), 1) AS diabetes,\n",
         "  FORMAT_NUMBER(MAX(CASE WHEN `group` = 'No diabetes' THEN estimate END), 1) AS no_diabetes\n",
         "FROM workspace.nhanes_analysis.table_1\n",
-        "WHERE `row` <> 'people'\n",
-        "GROUP BY `row`\n",
-        "ORDER BY `row`\n"
+        "JOIN labels USING (`row`)\n",
+        "GROUP BY position, measure\n",
+        "ORDER BY position\n"
       ]
     }
   ],
@@ -325,16 +339,12 @@
                       "expression": "`model`"
                     },
                     {
-                      "name": "points_lower",
-                      "expression": "`points_lower`"
+                      "name": "points_text",
+                      "expression": "`points_text`"
                     },
                     {
                       "name": "interval",
                       "expression": "`interval`"
-                    },
-                    {
-                      "name": "people",
-                      "expression": "`people`"
                     }
                   ],
                   "disaggregated": true
@@ -351,22 +361,20 @@
                     "displayName": "Adjusted for"
                   },
                   {
-                    "fieldName": "points_lower",
+                    "fieldName": "points_text",
                     "displayName": "Points lower"
                   },
                   {
                     "fieldName": "interval",
                     "displayName": "95% confidence interval"
-                  },
-                  {
-                    "fieldName": "people",
-                    "displayName": "People"
                   }
                 ]
               },
               "frame": {
                 "showTitle": true,
-                "title": "The same results with their margins of error"
+                "title": "The same results with their margins of error",
+                "showDescription": true,
+                "description": "All four models use the same 2,981 people."
               }
             }
           },
@@ -455,7 +463,7 @@
         },
         {
           "widget": {
-            "name": "attrition_bar",
+            "name": "attrition_table",
             "queries": [
               {
                 "name": "main_query",
@@ -463,12 +471,16 @@
                   "datasetName": "attrition",
                   "fields": [
                     {
+                      "name": "rule",
+                      "expression": "`rule`"
+                    },
+                    {
                       "name": "people_left",
                       "expression": "`people_left`"
                     },
                     {
-                      "name": "rule",
-                      "expression": "`rule`"
+                      "name": "removed",
+                      "expression": "`removed`"
                     }
                   ],
                   "disaggregated": true
@@ -476,38 +488,29 @@
               }
             ],
             "spec": {
-              "version": 3,
-              "widgetType": "bar",
+              "version": 2,
+              "widgetType": "table",
               "encodings": {
-                "x": {
-                  "fieldName": "people_left",
-                  "scale": {
-                    "type": "quantitative"
+                "columns": [
+                  {
+                    "fieldName": "rule",
+                    "displayName": "Rule"
                   },
-                  "displayName": "People remaining"
-                },
-                "y": {
-                  "fieldName": "rule",
-                  "scale": {
-                    "type": "categorical",
-                    "sort": {
-                      "by": "natural-order"
-                    }
+                  {
+                    "fieldName": "people_left",
+                    "displayName": "People remaining"
                   },
-                  "axis": {
-                    "hideTitle": true
-                  },
-                  "displayName": " "
-                },
-                "label": {
-                  "show": true
-                }
+                  {
+                    "fieldName": "removed",
+                    "displayName": "Removed"
+                  }
+                ]
               },
               "frame": {
                 "showTitle": true,
-                "title": "How 19,931 people became the group studied",
+                "title": "Who was left out, step by step",
                 "showDescription": true,
-                "description": "The survey covers all ages. Most people were left out for being under 60."
+                "description": "The survey covers all ages, so most people were left out for being under 60."
               }
             }
           },
@@ -551,7 +554,7 @@
                 "columns": [
                   {
                     "fieldName": "measure",
-                    "displayName": "Average or percentage"
+                    "displayName": "Measure"
                   },
                   {
                     "fieldName": "diabetes",
@@ -567,7 +570,7 @@
                 "showTitle": true,
                 "title": "People with and without diabetes",
                 "showDescription": true,
-                "description": "Weighted to the U.S. population. Blank means the group was too small to show."
+                "description": "Averages and percentages, weighted to the U.S. population."
               }
             }
           },
