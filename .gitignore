@@ -1,0 +1,26 @@
+# Private or local only
+PROJECT_BRIEF.md
+.claude/settings.local.json
+data/
+QUESTIONS_FOR_AUTHOR.md
+
+# Secrets
+.env
+.env.*
+.databrickscfg
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Databricks tooling
+.databricks/
