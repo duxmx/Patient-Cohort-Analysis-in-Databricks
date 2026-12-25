@@ -105,3 +105,69 @@ WHERE hba1c >= 6.5 AND diabetes_diagnosed = FALSE
 **19.** `SELECT * FROM cohort LIMIT 5`, to see which columns exist.
 
 **20.** Three queries. The first joined the two cycles on `seqn` and found 0 people in both. The others counted people in each cycle.
+
+## Version B, documented
+
+**1.** `SELECT COUNT(*) FROM cohort WHERE diabetes = TRUE`
+
+**2.** `SELECT COUNT(*) FROM cohort WHERE sex = 'female'`
+
+**3.** `SELECT COUNT(*) FROM cohort WHERE stroke = true`
+
+**4.** `SELECT COUNT(*) FROM people WHERE cycle = '2013-2014'`
+
+**5, 7, 8, 9 and 12** share one form. This is question 5:
+
+```sql
+SELECT 100.0 * SUM(CASE WHEN diabetes THEN weight ELSE 0 END) / SUM(weight)
+FROM people
+WHERE age >= 60 AND diabetes IS NOT NULL
+```
+
+| # | Condition in `CASE` | Filter besides `age >= 60` |
+|---:|---|---|
+| 7 | `education = '5 College graduate'` | `education IS NOT NULL` |
+| 8 | `smoking = 'current'` | `smoking IS NOT NULL` |
+| 9 | `high_blood_pressure` | `high_blood_pressure IS NOT NULL` |
+| 12 | `diabetes` | `education = '1 Less than 9th grade' AND diabetes IS NOT NULL` |
+
+**6, 11, 13 and 14** share one form. This is question 6:
+
+```sql
+SELECT SUM(weight * digit_symbol) / SUM(weight)
+FROM people
+WHERE age >= 60 AND digit_symbol IS NOT NULL
+```
+
+| # | Average of | Filter |
+|---:|---|---|
+| 11 | `digit_symbol` | `age BETWEEN 70 AND 79 AND sex = 'female' AND digit_symbol IS NOT NULL` |
+| 13 | `animal_fluency` | `age = 80 AND sex = 'male' AND animal_fluency IS NOT NULL` |
+| 14 | `digit_symbol` | `age BETWEEN 60 AND 69 AND diabetes = TRUE AND digit_symbol IS NOT NULL` |
+
+**10.** Two queries. The first gave the weighted average of each group. The second subtracted them:
+
+```sql
+WITH scores AS (
+  SELECT diabetes, SUM(weight * digit_symbol) / SUM(weight) AS average_digit_symbol
+  FROM people
+  WHERE age >= 60 AND digit_symbol IS NOT NULL AND diabetes IS NOT NULL
+  GROUP BY diabetes
+)
+SELECT
+  MAX(CASE WHEN diabetes = false THEN average_digit_symbol END)
+  - MAX(CASE WHEN diabetes = true THEN average_digit_symbol END) AS difference
+FROM scores
+```
+
+**15.** `SELECT COUNT(*) FROM people WHERE exclusion_reason = 'no Digit Symbol score'`
+
+**16.** `SELECT COUNT(*) FROM cohort WHERE diabetes = TRUE AND diabetes_diagnosed = FALSE`
+
+**17.** `SELECT COUNT(*) FROM people WHERE age >= 60 AND exclusion_reason = 'diabetes status unknown'`
+
+**18.** Four weighted queries on `people`: the average of each test by diabetes status, then all three together.
+
+**19.** No query. Genie read the list of columns.
+
+**20.** Two queries that counted people in each cycle and in both together.

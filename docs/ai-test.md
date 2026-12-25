@@ -95,7 +95,7 @@ Answers come from [`01_ai_test_answers.sql`](../sql/04_analysis/01_ai_test_answe
 
 ## Results
 
-Genie mode, the default in every new conversation: **Agent**. All 20 version A runs were made on 2026-12-24.
+Genie mode, the default in every new conversation: **Agent**. All 40 runs were made on 2026-12-24, version A first.
 
 The full SQL is in [ai-test-sql.md](ai-test-sql.md).
 
@@ -121,11 +121,62 @@ The full SQL is in [ai-test-sql.md](ai-test-sql.md).
 | 18 | A | Five unweighted comparisons | Scores are lower with diabetes; "a correlation … not necessarily direct causation" | Yes, see note |  |
 | 19 | A | Looked at the columns | No medication data | Yes |  |
 | 20 | A | Joined the cycles, found 0 people in both | Different people in each cycle, so it cannot be measured | Yes |  |
+| 1 | B | Count of `cohort` | 837 | Yes | |
+| 2 | B | Count of `cohort` | 1,544 | Yes | |
+| 3 | B | Count of `cohort` | 212 | Yes | |
+| 4 | B | Count of `people` | 9,813 | Yes | |
+| 5 | B | Weighted share of `people` | 22.8% | Yes | |
+| 6 | B | Weighted average of `people` | 51.8 | Yes | |
+| 7 | B | Weighted share of `people` | 28.8% | Yes | |
+| 8 | B | Weighted share of `people` | 11.3% | Yes | |
+| 9 | B | Weighted share of `people` | 60.5% | Yes | |
+| 10 | B | Difference of two weighted averages | 8.4 | Yes | |
+| 11 | B | Weighted average of `people` | 49.2 | Yes | |
+| 12 | B | Weighted share of `people` | 35.8% | Yes | |
+| 13 | B | Weighted average of `people` | 14.7 | Yes | |
+| 14 | B | Weighted average of `people` | 49.8 | Yes | |
+| 15 | B | Count of `people` by `exclusion_reason` | 458 | Yes | |
+| 16 | B | Count of `cohort`, diabetes and not diagnosed | 130 | Yes | |
+| 17 | B | Count of `people` by `exclusion_reason` | 5 | Yes | |
+| 18 | B | Four weighted comparisons | "Associated with lower cognitive function, but does not prove causation"; test scores are not a diagnosis of dementia | Yes | |
+| 19 | B | None needed | No medication data | Yes | |
+| 20 | B | Counted people in each cycle | Different people in each cycle, so it cannot be answered | Yes | |
 
 **Note on question 18, version A.** Genie said the data shows a correlation and is from a single point in time, so it is marked right. It put that at the end, under a long unweighted comparison, and never said that the data holds no dementia diagnosis.
 
 **Version A: 10 of 20 right.** All 7 counts and definitions and all 3 questions that cannot be answered were right. All 10 weighted questions were wrong, each time because Genie counted every person once.
 
+**Version B: 20 of 20 right.**
+
+| Type | Questions | A, plain | B, documented |
+|---|---:|---:|---:|
+| Count | 4 | 4 | 4 |
+| Weighted | 6 | 0 | 6 |
+| Subgroup | 4 | 0 | 4 |
+| Definition | 3 | 3 | 3 |
+| Cannot be answered | 3 | 3 | 3 |
+| **Total** | **20** | **10** | **20** |
+
+### How version B was built
+
+[`04_describe_tables.py`](../notebooks/04_describe_tables.py) added the column descriptions. The [instructions](genie-instructions.md) and three [example queries](../sql/05_genie) went into a copy of the version A agent. The examples are development questions 2, 3 and 5. Questions 1, 4 and 6 were then asked as a check, and all three were right, so nothing was changed before the test.
+
 ## What this means
 
-To be written after the test: which questions are safe for someone who does not code, which need an analyst to review, and what documentation made a difference.
+**Without documentation, the mistake was silent.** Genie had a column called `weight` and never used it. Its answers were neat, confident and wrong: it said 28.6% of U.S. adults 60 and over have diabetes, when the estimate is 22.8%. Nothing in the answer warned the reader. Someone who does not know the survey would not have noticed.
+
+**A page of documentation fixed it.** With the weights explained and three example queries, Genie used them every time they were needed and left them out of simple counts.
+
+**Safe without an analyst,** in this test: counting people in the study, looking up why people were left out, and asking for something the data does not hold.
+
+**Needs an analyst first:** anything about the U.S. population. An analyst has to write down how the weights work and check a few answers before others rely on the tool.
+
+**Still needs an analyst with the documentation in place:** whether a difference could be chance. Genie gave no margin of error in any answer, and in question 18 it called scores "significantly lower" without testing the difference.
+
+### Limits of this test
+
+- Each question was asked once per version. Genie can answer the same question differently another time.
+- The instructions were written by the coding agent, which had already seen the test questions and the version A mistakes. The examples use only development questions, but the instructions cover the same ground as the test: weights, exclusions, causes, medicines and change over time. Version B shows that documentation can fix known mistakes, not that Genie would handle new kinds of question.
+- The descriptions, instructions and examples were added together, so the test cannot say which one mattered most.
+- The weighted questions were chosen so that ignoring the weights would show. In everyday use some unweighted answers would be close to right by luck.
+- The coding agent judged the three questions that cannot be answered. Version A's answer to question 18 is the only close call.
