@@ -54,6 +54,7 @@ The [STROBE checklist](docs/strobe.md) shows where each part of the study is rep
 | `src/cohort/` | Shared Python, with tests in `tests/` |
 | `notebooks/` | Thin Databricks notebooks, in run order |
 | `dashboards/` | The Databricks dashboard |
+| `site/` | The public web page, for readers who do not code. Open `site/index.html` in a browser |
 | `results/` | Result tables as CSV |
 | `codelists/` | Survey codes and drug codes, as CSV |
 | `docs/` | Summary, study plan, data sources, data dictionary, AI test, synthetic claims and AI log |
@@ -69,6 +70,7 @@ pip install -e ".[dev]"
 python -m cohort.local data/raw results          # every result table
 python -m cohort.figures results docs/figures    # the figures
 python -m cohort.ai_answers data/raw             # the AI test answers
+python -m cohort.site                            # the web page, from the saved results
 ```
 
 For the synthetic claims, this downloads [CMS sample 1](docs/claims.md#data) (3 GB unpacked) and counts people under each definition:
