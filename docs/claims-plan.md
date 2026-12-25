@@ -79,7 +79,7 @@ No rates, treatment patterns or outcomes are reported. Small counts are shown, b
 
 ## Changes to this plan
 
-**2026-12-25, decided after seeing results.** Definitions A, B and C and their counts did not change.
+**2026-12-24, decided after seeing results.** Definitions A, B and C and their counts did not change.
 
 - Outpatient claims also have an admitting diagnosis. It is left out like the inpatient one, and the number of people reported covers both. A separate recount found this.
 - Added a data check after definition C came out far smaller than expected: how many people under A have the code on one date only, and how many people under A and outside it filled an antimalarial.

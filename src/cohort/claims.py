@@ -7,7 +7,11 @@ real patients.
 """
 
 import csv
+import shutil
 import sys
+import tempfile
+import urllib.request
+import zipfile
 from pathlib import Path
 
 import duckdb
@@ -29,6 +33,24 @@ def claims_files() -> list[tuple[str, str, int]]:
     """List each raw table, its CMS file and the row count in CMS's user manual."""
     with FILES_CSV.open(encoding="utf-8", newline="") as handle:
         return [(r["table"], r["file"], int(r["cms_rows"])) for r in csv.DictReader(handle)]
+
+
+def download(raw: Path) -> None:
+    """Fetch and unpack the CMS files that are not in the folder yet (372 MB, 3 GB unpacked)."""
+    with FILES_CSV.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    for row in rows:
+        if (raw / row["file"]).exists():
+            continue
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "file.zip"
+            urllib.request.urlretrieve(row["url"], archive)
+            partial = raw / f"{row['file']}.part"
+            with zipfile.ZipFile(archive) as files, files.open(row["file"]) as source:
+                with partial.open("wb") as target:
+                    shutil.copyfileobj(source, target, 1 << 24)
+            partial.rename(raw / row["file"])
+        print("downloaded", row["file"])
 
 
 def connect() -> duckdb.DuckDBPyConnection:
@@ -93,6 +115,8 @@ def figure(counts: pd.DataFrame, path: Path) -> None:
 
 
 def main(raw: Path, results: Path, figures: Path) -> None:
+    raw.mkdir(parents=True, exist_ok=True)
+    download(raw)
     con = connect()
     for table, file, cms_rows in claims_files():
         source = f"read_csv('{(raw / file).as_posix()}', all_varchar = true, header = true)"

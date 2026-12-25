@@ -69,7 +69,7 @@ python -m cohort.figures results docs/figures    # the figures
 python -m cohort.ai_answers data/raw             # the AI test answers
 ```
 
-For the synthetic claims, download the eight files of [CMS sample 1](docs/claims.md#data), unpack them into `data/synpuf/csv` (3 GB), and run:
+For the synthetic claims, this downloads [CMS sample 1](docs/claims.md#data) (3 GB unpacked) and counts people under each definition:
 
 ```sh
 python -m cohort.claims data/synpuf/csv results docs/figures
@@ -82,7 +82,7 @@ python -m cohort.claims data/synpuf/csv results docs/figures
 3. Connect this repository as a Git folder.
 4. Run the notebooks `01` to `03` in order. Notebook `04` adds the column descriptions for Genie.
 5. Open `dashboards/cohort.lvdash.json`.
-6. For the synthetic claims, run `sql/06_claims/00_schemas.sql`, upload the eight zip files to `workspace.synpuf_raw.files`, and run notebook `05`.
+6. For the synthetic claims, run `sql/06_claims/00_schemas.sql`, then notebook `05`, which downloads the files from CMS.
 
 **To contribute,** turn on the commit hook and run the checks:
 

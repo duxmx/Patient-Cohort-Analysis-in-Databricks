@@ -4,29 +4,24 @@
 # MAGIC **SYNTHETIC DATA.** CMS made these claims up for practice. The counts test a method and
 # MAGIC say nothing about real patients. The plan is in `docs/claims-plan.md`.
 # MAGIC
-# MAGIC First run `sql/06_claims/00_schemas.sql` and upload the eight CMS zip files to the volume.
+# MAGIC First run `sql/06_claims/00_schemas.sql`. The notebook downloads the files from CMS.
 
 # COMMAND ----------
 
 import sys
-import zipfile
 from pathlib import Path
 
 ROOT = Path.cwd().parent
 sys.path.append(str(ROOT / "src"))
 
-from cohort.claims import CLAIMS_FILES, NDC_CSV, check_claims, claims_files
+from cohort.claims import CLAIMS_FILES, NDC_CSV, check_claims, claims_files, download
 from cohort.sql import read_sql
 
 VOLUME = Path("/Volumes/workspace/synpuf_raw/files")
 
 # COMMAND ----------
 
-for archive in sorted(VOLUME.glob("*.zip")):
-    with zipfile.ZipFile(archive) as files:
-        for name in files.namelist():
-            if not (VOLUME / name).exists():
-                files.extract(name, VOLUME)
+download(VOLUME)
 
 for table, file, cms_rows in claims_files():
     name = f"workspace.synpuf_raw.{table}"

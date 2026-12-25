@@ -8,5 +8,5 @@ COMMENT 'SYNTHETIC DATA. Claims that carry the lupus code.';
 CREATE SCHEMA IF NOT EXISTS workspace.synpuf_analysis
 COMMENT 'SYNTHETIC DATA. People under each lupus definition, and counts.';
 
--- The CMS files are uploaded here.
+-- notebooks/05_synthetic_claims.py downloads the CMS files to here.
 CREATE VOLUME IF NOT EXISTS workspace.synpuf_raw.files;
