@@ -2,7 +2,7 @@
 
 **Status: draft.** The questions are proposed. The answers must be worked out with the author's own SQL and committed before Genie is asked anything.
 
-Databricks renamed Genie spaces to "Genie Agents" in 2026. This page says Genie.
+Databricks now calls Genie spaces "Genie Agents". This page says Genie.
 
 ## Set-up
 
