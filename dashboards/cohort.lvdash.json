@@ -1,0 +1,585 @@
+{
+  "datasets": [
+    {
+      "name": "headline",
+      "displayName": "Headline numbers",
+      "queryLines": [
+        "SELECT\n",
+        "  (SELECT COUNT(*) FROM workspace.nhanes_analysis.cohort) AS cohort,\n",
+        "  (SELECT COUNT(*) FROM workspace.nhanes_analysis.cohort WHERE diabetes) AS with_diabetes,\n",
+        "  (SELECT ROUND(-estimate, 1) FROM workspace.nhanes_analysis.table_2 WHERE outcome = 'digit_symbol' AND model LIKE '1.%') AS gap_before,\n",
+        "  (SELECT ROUND(-estimate, 1) FROM workspace.nhanes_analysis.table_2 WHERE outcome = 'digit_symbol' AND model LIKE '3.%') AS gap_after\n"
+      ]
+    },
+    {
+      "name": "attrition",
+      "displayName": "Who was left out",
+      "queryLines": [
+        "SELECT CONCAT(step, '. ', rule) AS rule, people_left, removed\n",
+        "FROM workspace.nhanes_analysis.attrition\n",
+        "ORDER BY step\n"
+      ]
+    },
+    {
+      "name": "models",
+      "displayName": "Four models",
+      "queryLines": [
+        "SELECT\n",
+        "  model,\n",
+        "  ROUND(-estimate, 1) AS points_lower,\n",
+        "  CONCAT(FORMAT_NUMBER(-high, 1), ' to ', FORMAT_NUMBER(-low, 1)) AS interval,\n",
+        "  n AS people\n",
+        "FROM workspace.nhanes_analysis.table_2\n",
+        "WHERE outcome = 'digit_symbol'\n",
+        "ORDER BY model\n"
+      ]
+    },
+    {
+      "name": "checks",
+      "displayName": "Sensitivity checks",
+      "queryLines": [
+        "SELECT\n",
+        "  check AS changed,\n",
+        "  CASE WHEN model LIKE '%income%' THEN 'Main model plus income' ELSE 'Main model' END AS adjusted_for,\n",
+        "  ROUND(-estimate, 1) AS points_lower,\n",
+        "  CONCAT(FORMAT_NUMBER(-high, 1), ' to ', FORMAT_NUMBER(-low, 1)) AS interval,\n",
+        "  n AS people\n",
+        "FROM workspace.nhanes_analysis.table_3\n",
+        "WHERE model LIKE '3.%'\n",
+        "ORDER BY check, model\n"
+      ]
+    },
+    {
+      "name": "groups",
+      "displayName": "People with and without diabetes",
+      "queryLines": [
+        "SELECT\n",
+        "  `row` AS measure,\n",
+        "  FORMAT_NUMBER(MAX(CASE WHEN `group` = 'Diabetes' THEN estimate END), 1) AS diabetes,\n",
+        "  FORMAT_NUMBER(MAX(CASE WHEN `group` = 'No diabetes' THEN estimate END), 1) AS no_diabetes\n",
+        "FROM workspace.nhanes_analysis.table_1\n",
+        "WHERE `row` <> 'people'\n",
+        "GROUP BY `row`\n",
+        "ORDER BY `row`\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "summary",
+      "displayName": "Summary",
+      "layout": [
+        {
+          "widget": {
+            "name": "title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Diabetes and cognitive test scores in older U.S. adults\n",
+                "Adults aged 60 and over in NHANES 2011–2014, a CDC health survey. The main test is Digit Symbol: matching symbols to numbers in two minutes. **The results show an association. They cannot show that diabetes causes lower scores, and a test score is not a diagnosis.**\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "cohort",
+                      "expression": "`cohort`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "cohort",
+                  "displayName": "People studied"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "People studied"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 1,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "with_diabetes",
+                      "expression": "`with_diabetes`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "with_diabetes",
+                  "displayName": "With diabetes"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "With diabetes"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 3,
+            "width": 1,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c3",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "gap_before",
+                      "expression": "`gap_before`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "gap_before",
+                  "displayName": "Points lower with diabetes, no adjustment"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Points lower with diabetes, no adjustment"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "gap_after",
+                      "expression": "`gap_after`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "gap_after",
+                  "displayName": "Points lower among similar people (main result)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Points lower among similar people (main result)"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "models_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "models",
+                  "fields": [
+                    {
+                      "name": "points_lower",
+                      "expression": "`points_lower`"
+                    },
+                    {
+                      "name": "model",
+                      "expression": "`model`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "points_lower",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Points lower with diabetes"
+                },
+                "y": {
+                  "fieldName": "model",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "displayName": " "
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "The gap shrinks after adjustment but does not disappear",
+                "showDescription": true,
+                "description": "Average Digit Symbol score, diabetes compared with no diabetes. Each model adds to the one before."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "models_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "models",
+                  "fields": [
+                    {
+                      "name": "model",
+                      "expression": "`model`"
+                    },
+                    {
+                      "name": "points_lower",
+                      "expression": "`points_lower`"
+                    },
+                    {
+                      "name": "interval",
+                      "expression": "`interval`"
+                    },
+                    {
+                      "name": "people",
+                      "expression": "`people`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "model",
+                    "displayName": "Adjusted for"
+                  },
+                  {
+                    "fieldName": "points_lower",
+                    "displayName": "Points lower"
+                  },
+                  {
+                    "fieldName": "interval",
+                    "displayName": "95% confidence interval"
+                  },
+                  {
+                    "fieldName": "people",
+                    "displayName": "People"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "The same results with their margins of error"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 6,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "checks_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "checks",
+                  "fields": [
+                    {
+                      "name": "changed",
+                      "expression": "`changed`"
+                    },
+                    {
+                      "name": "adjusted_for",
+                      "expression": "`adjusted_for`"
+                    },
+                    {
+                      "name": "points_lower",
+                      "expression": "`points_lower`"
+                    },
+                    {
+                      "name": "interval",
+                      "expression": "`interval`"
+                    },
+                    {
+                      "name": "people",
+                      "expression": "`people`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "changed",
+                    "displayName": "What was changed"
+                  },
+                  {
+                    "fieldName": "adjusted_for",
+                    "displayName": "Model"
+                  },
+                  {
+                    "fieldName": "points_lower",
+                    "displayName": "Points lower"
+                  },
+                  {
+                    "fieldName": "interval",
+                    "displayName": "95% confidence interval"
+                  },
+                  {
+                    "fieldName": "people",
+                    "displayName": "People"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "The main result holds up when the choices change",
+                "showDescription": true,
+                "description": "The main model adjusts for age, sex, race and Hispanic origin, and education."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "attrition_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "attrition",
+                  "fields": [
+                    {
+                      "name": "people_left",
+                      "expression": "`people_left`"
+                    },
+                    {
+                      "name": "rule",
+                      "expression": "`rule`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "people_left",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "People remaining"
+                },
+                "y": {
+                  "fieldName": "rule",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "displayName": " "
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "How 19,931 people became the group studied",
+                "showDescription": true,
+                "description": "The survey covers all ages. Most people were left out for being under 60."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "groups_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "groups",
+                  "fields": [
+                    {
+                      "name": "measure",
+                      "expression": "`measure`"
+                    },
+                    {
+                      "name": "diabetes",
+                      "expression": "`diabetes`"
+                    },
+                    {
+                      "name": "no_diabetes",
+                      "expression": "`no_diabetes`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "measure",
+                    "displayName": "Average or percentage"
+                  },
+                  {
+                    "fieldName": "diabetes",
+                    "displayName": "Diabetes"
+                  },
+                  {
+                    "fieldName": "no_diabetes",
+                    "displayName": "No diabetes"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "People with and without diabetes",
+                "showDescription": true,
+                "description": "Weighted to the U.S. population. Blank means the group was too small to show."
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 19,
+            "width": 3,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}
