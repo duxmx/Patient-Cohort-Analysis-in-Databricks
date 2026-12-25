@@ -1,0 +1,13 @@
+outcome,model,estimate,se,low,high,p,n
+digit_symbol,1. No adjustment,-8.3224,1.2203,-10.8081,-5.8368,0.0000,2981
+digit_symbol,"2. Age, sex, race and Hispanic origin",-5.9184,0.8569,-7.6638,-4.1729,0.0000,2981
+digit_symbol,3. Plus education (main),-4.3084,0.6795,-5.6924,-2.9244,0.0000,2981
+digit_symbol,4. Plus smoking and conditions,-3.6756,0.7365,-5.1758,-2.1755,0.0000,2981
+delayed_recall,1. No adjustment,-0.4779,0.1213,-0.7249,-0.2308,0.0004,2939
+delayed_recall,"2. Age, sex, race and Hispanic origin",-0.3440,0.1201,-0.5886,-0.0993,0.0073,2939
+delayed_recall,3. Plus education (main),-0.2491,0.1099,-0.4729,-0.0253,0.0303,2939
+delayed_recall,4. Plus smoking and conditions,-0.1996,0.1119,-0.4275,0.0284,0.0841,2939
+animal_fluency,1. No adjustment,-1.5194,0.3855,-2.3047,-0.7341,0.0004,2916
+animal_fluency,"2. Age, sex, race and Hispanic origin",-1.0398,0.3380,-1.7282,-0.3513,0.0043,2916
+animal_fluency,3. Plus education (main),-0.5347,0.2700,-1.0846,0.0152,0.0563,2916
+animal_fluency,4. Plus smoking and conditions,-0.3566,0.2402,-0.8460,0.1327,0.1475,2916
