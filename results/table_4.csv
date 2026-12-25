@@ -1,0 +1,51 @@
+group,row,n,estimate,se
+In the models,people,2981,,
+In the models,"age, mean",2981,69.2145,0.1849
+In the models,"hba1c, mean",2876,5.9424,0.0263
+In the models,"digit_symbol, mean",2981,51.8599,0.5573
+In the models,"delayed_recall, mean",2939,6.2278,0.0927
+In the models,"animal_fluency, mean",2916,18.0678,0.1752
+In the models,"high_blood_pressure, %",,59.3450,1.2082
+In the models,"heart_disease, %",,17.4544,0.8235
+In the models,"stroke, %",,6.5330,0.5001
+In the models,"sex: female, %",,54.4676,0.9185
+In the models,"sex: male, %",,45.5324,0.9185
+In the models,"race: Mexican American, %",,3.4132,0.7354
+In the models,"race: Non-Hispanic Asian, %",,3.4567,0.4791
+In the models,"race: Non-Hispanic Black, %",,8.5229,1.2002
+In the models,"race: Non-Hispanic White, %",,79.2018,1.8912
+In the models,"race: Other Hispanic, %",,3.6902,0.6848
+In the models,"race: Other or multiracial, %",,1.7152,0.5046
+In the models,"education: 1 Less than 9th grade, %",,5.8228,0.6616
+In the models,"education: 2 9th to 11th grade, %",,10.1731,1.1013
+In the models,"education: 3 High school or GED, %",,22.2359,1.4115
+In the models,"education: 4 Some college or AA, %",,31.3310,1.2975
+In the models,"education: 5 College graduate, %",,30.4371,1.9967
+In the models,"smoking: current, %",,10.9567,0.7375
+In the models,"smoking: former, %",,39.3778,1.4184
+In the models,"smoking: never, %",,49.6654,1.4934
+Left out,people,491,,
+Left out,"age, mean",491,73.6428,0.5226
+Left out,"hba1c, mean",426,6.1817,0.0733
+Left out,"digit_symbol, mean",33,48.3508,3.4789
+Left out,"delayed_recall, mean",187,3.9496,0.3400
+Left out,"animal_fluency, mean",194,13.3656,0.5938
+Left out,"high_blood_pressure, %",,71.4981,2.6131
+Left out,"heart_disease, %",,26.2407,2.8242
+Left out,"stroke, %",,18.4191,2.1121
+Left out,"sex: female, %",,59.1556,3.1717
+Left out,"sex: male, %",,40.8444,3.1717
+Left out,"race: Mexican American, %",,7.7319,1.8721
+Left out,"race: Non-Hispanic Asian, %",,9.8006,1.6104
+Left out,"race: Non-Hispanic Black, %",,13.9387,1.5895
+Left out,"race: Non-Hispanic White, %",,60.2932,3.4882
+Left out,"race: Other Hispanic, %",,5.7970,1.4917
+Left out,"race: Other or multiracial, %",,2.4386,1.0099
+Left out,"education: 1 Less than 9th grade, %",,28.0884,3.0136
+Left out,"education: 2 9th to 11th grade, %",,17.1310,2.1208
+Left out,"education: 3 High school or GED, %",,21.6900,2.7227
+Left out,"education: 4 Some college or AA, %",,19.7743,2.6889
+Left out,"education: 5 College graduate, %",,13.3164,2.6164
+Left out,"smoking: current, %",,14.0057,2.8241
+Left out,"smoking: former, %",,33.8850,2.7207
+Left out,"smoking: never, %",,52.1093,3.4956

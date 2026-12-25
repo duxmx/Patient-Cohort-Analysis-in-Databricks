@@ -1,0 +1,14 @@
+check,model,estimate,se,low,high,p,n
+1. Doctor's diagnosis alone,1. No adjustment,-8.2145,1.2529,-10.7666,-5.6625,0.0000,2980
+1. Doctor's diagnosis alone,"2. Age, sex, race and Hispanic origin",-6.0702,0.8837,-7.8702,-4.2702,0.0000,2980
+1. Doctor's diagnosis alone,3. Plus education (main),-4.5462,0.7608,-6.0958,-2.9965,0.0000,2980
+1. Doctor's diagnosis alone,4. Plus smoking and conditions,-3.8840,0.8238,-5.5619,-2.2060,0.0000,2980
+"2. Without untested ""no"" answers",1. No adjustment,-8.4900,1.2310,-10.9975,-5.9825,0.0000,2908
+"2. Without untested ""no"" answers","2. Age, sex, race and Hispanic origin",-6.0137,0.8534,-7.7521,-4.2753,0.0000,2908
+"2. Without untested ""no"" answers",3. Plus education (main),-4.4059,0.6791,-5.7892,-3.0226,0.0000,2908
+"2. Without untested ""no"" answers",4. Plus smoking and conditions,-3.8186,0.7322,-5.3101,-2.3271,0.0000,2908
+3. Everyone available,1. No adjustment,-8.4050,1.2168,-10.8836,-5.9265,0.0000,3009
+3. Everyone available,"2. Age, sex, race and Hispanic origin",-5.9756,0.8556,-7.7184,-4.2328,0.0000,3009
+3. Everyone available,3. Plus education (main),-4.3065,0.6740,-5.6794,-2.9335,0.0000,3006
+4. Income,3. Plus education (main),-4.2160,0.6563,-5.5528,-2.8792,0.0000,2729
+4. Income,"3. Plus education (main), plus income ratio",-3.7218,0.6150,-4.9745,-2.4691,0.0000,2729

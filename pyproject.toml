@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["duckdb==2.0.1", "pytest==9.2.0", "ruff==0.17.8", "sqlfluff==4.6.1"]
+dev = ["duckdb==2.0.1", "matplotlib==3.11.2", "pytest==9.2.0", "ruff==0.17.8", "sqlfluff==4.6.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
