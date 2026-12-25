@@ -1,0 +1,12 @@
+# SQL
+
+Run in folder order. Each layer reads only from the one before it.
+
+| Folder | Builds |
+|---|---|
+| `01_raw` | Schemas and the volume. The raw tables come from `notebooks/01_load_raw.py` |
+| `02_clean` | `nhanes_clean.people`: decoded values, one row per person |
+| `03_cohort` | `nhanes_analysis.people`, `nhanes_analysis.cohort` and `nhanes_analysis.attrition` |
+| `04_analysis` | Weighted descriptions for the report |
+
+`notebooks/02_check_cohort.py` checks the results.
