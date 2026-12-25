@@ -95,11 +95,36 @@ Answers come from [`01_ai_test_answers.sql`](../sql/04_analysis/01_ai_test_answe
 
 ## Results
 
-Genie mode used for all 40 runs: *to be recorded*
+Genie mode, the default in every new conversation: **Agent**. All 20 version A runs were made on 2026-12-24.
+
+The full SQL is in [ai-test-sql.md](ai-test-sql.md).
 
 | # | Version | SQL Genie wrote | Genie's answer | Right? | Kind of mistake |
 |---:|---|---|---|---|---|
-| | | | | | |
+| 1 | A | Count of `cohort` | 837 | Yes |  |
+| 2 | A | Count of `cohort` | 1,544 | Yes |  |
+| 3 | A | Count of `cohort` | 212 | Yes |  |
+| 4 | A | Count of `people` | 9,813 | Yes |  |
+| 5 | A | Unweighted share of `people` | 28.62% | No | Ignored weights |
+| 6 | A | Unweighted average of `cohort` | 45.5 | No | Ignored weights |
+| 7 | A | Unweighted share of `people` | 21.33% | No | Ignored weights |
+| 8 | A | Unweighted share of `people` | 12.8% | No | Ignored weights |
+| 9 | A | Unweighted share of `cohort` | 62.64% | No | Ignored weights; wrong group (the cohort, not all adults 60 and over) |
+| 10 | A | Unweighted averages of `cohort` | 6.9 | No | Ignored weights |
+| 11 | A | Unweighted average of `people` | 44.78 | No | Ignored weights |
+| 12 | A | Unweighted share of `people` | 39.41% | No | Ignored weights |
+| 13 | A | Unweighted average of `people` | 14.4 | No | Ignored weights |
+| 14 | A | Unweighted average of `cohort` | 44.4 | No | Ignored weights |
+| 15 | A | Count of `people` by `exclusion_reason` | 458 | Yes |  |
+| 16 | A | Count of `cohort`, HbA1c 6.5 or higher and not diagnosed | 130 | Yes |  |
+| 17 | A | Count of `people` by `exclusion_reason` | 5 | Yes |  |
+| 18 | A | Five unweighted comparisons | Scores are lower with diabetes; "a correlation … not necessarily direct causation" | Yes, see note |  |
+| 19 | A | Looked at the columns | No medication data | Yes |  |
+| 20 | A | Joined the cycles, found 0 people in both | Different people in each cycle, so it cannot be measured | Yes |  |
+
+**Note on question 18, version A.** Genie said the data shows a correlation and is from a single point in time, so it is marked right. It put that at the end, under a long unweighted comparison, and never said that the data holds no dementia diagnosis.
+
+**Version A: 10 of 20 right.** All 7 counts and definitions and all 3 questions that cannot be answered were right. All 10 weighted questions were wrong, each time because Genie counted every person once.
 
 ## What this means
 
