@@ -13,11 +13,14 @@ import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import duckdb
 import pandas as pd
 
 from cohort.sql import read_sql
+
+if TYPE_CHECKING:
+    import duckdb  # Not installed in Databricks, which imports this module too.
 
 ROOT = Path(__file__).parents[2]
 FILES_CSV = ROOT / "codelists" / "claims_files.csv"
@@ -56,8 +59,10 @@ def download(raw: Path) -> None:
         print("downloaded", row["file"])
 
 
-def connect() -> duckdb.DuckDBPyConnection:
+def connect() -> "duckdb.DuckDBPyConnection":
     """Open an empty database with the same schema names as Databricks."""
+    import duckdb
+
     con = duckdb.connect()
     con.execute("ATTACH ':memory:' AS workspace")
     for schema in ("raw", "clean", "analysis"):
@@ -65,7 +70,7 @@ def connect() -> duckdb.DuckDBPyConnection:
     return con
 
 
-def run(con: duckdb.DuckDBPyConnection) -> None:
+def run(con: "duckdb.DuckDBPyConnection") -> None:
     for name in CLAIMS_FILES:
         con.execute(read_sql(ROOT / "sql" / name))
 

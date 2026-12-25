@@ -1,5 +1,8 @@
 """Run the claims SQL on made-up people, one for each rule in the claims plan."""
 
+import subprocess
+import sys
+
 import pandas as pd
 import pytest
 
@@ -91,3 +94,8 @@ def test_admitting_diagnosis_alone_is_reported_but_not_counted(table: str) -> No
 
 def test_drug_coverage_adds_up_the_years_present() -> None:
     assert build([])["drug_coverage_months"] == 24
+
+
+def test_module_loads_without_duckdb() -> None:
+    code = "import sys; sys.modules['duckdb'] = None; import cohort.claims"
+    subprocess.run([sys.executable, "-c", code], check=True)
